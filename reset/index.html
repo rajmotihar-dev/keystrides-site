@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reset password · KeyStrides</title><link rel="stylesheet" href="/_style.css"></head><body>
+<header><a href="/"><img src="/logo-c.png" alt="KeyStrides"></a></header>
+<main>
+<h1>Choose a new password</h1>
+<p class="lead" id="msg">Enter a new password for your KeyStrides account.</p>
+<form id="f"><input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required><button>Save password</button></form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Same values as www/config.js in the app.
+const SUPABASE_URL="", SUPABASE_ANON_KEY="";
+const msg=t=>document.getElementById("msg").textContent=t;
+if(!SUPABASE_URL){msg("KeyStrides doesn't use accounts yet, so there's no password to reset. Your leads are stored on your phone.");document.getElementById("f").remove();throw new Error("no accounts");}
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+document.getElementById("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const {error}=await sb.auth.updateUser({password:document.getElementById("pw").value});
+  if(error)msg("That didn't work: "+error.message+" Open the link from your email again.");
+  else{msg("Your password is updated. Go back to the KeyStrides app and sign in.");e.target.remove()}
+});
+</script>
+</body></html>
