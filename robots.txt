@@ -1,0 +1,8 @@
+# KeyStrides - https://keystrides.ca
+User-agent: *
+Allow: /
+# The app and password-reset page are for signed-in users, not search results
+Disallow: /app/
+Disallow: /reset/
+
+Sitemap: https://keystrides.ca/sitemap.xml
