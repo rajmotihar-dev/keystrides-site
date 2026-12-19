@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FEFEFE">
+<link rel="icon" type="image/png" href="logo-c.png">
+<title>KeyStrides</title>
+<meta name="claude:search" content="KeyStrides, a lead tracker web app, here set up for real estate agents, styled like a premium SaaS dashboard in dark slate and white cards. Add, edit and delete client leads with contact details, budget, pill-badge pipeline stages and follow-up reminders tagged overdue, due today or upcoming. Each lead has an illustrated property image, and a side drawer shows address, listing price, viewing dates, auto-saving agent notes and an estimated commission; a simple real estate CRM.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{color-scheme:light;--bg:light-dark(#f1f5f9,#0b1120);--panel:light-dark(#fff,#111827);--soft:light-dark(#f8fafc,#0d1424);--hover:light-dark(#f8fafc,#162033);--ink:light-dark(#0f172a,#e5e7eb);--mute:light-dark(#64748b,#94a3b8);--line:light-dark(#e2e8f0,#1f2a3c);--band:light-dark(#0f172a,#020617);--acc:#e11d48;--acc2:light-dark(#e11d48,#fb7185);--shadow:0 1px 2px #0f172a0d,0 8px 24px -8px #0f172a1f;--hl:inset 0 1px 0 light-dark(#ffffff,#ffffff0d)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root{--hdr-ink:#fff;--hdr-mute:#94a3b8;--tint:#fff1f2;--deep:#0f172a;--pop:#fff;--ring:#e11d481f;--glow1:#e11d4826;--glow2:#38bdf81a;--btn:#fff;--btn-ink:#0f172a}
+:root[data-brand=a]{--band:#FEF5EB;--hdr-ink:#14532d;--hdr-mute:#7c6a52;--acc:#166534;--acc2:#166534;--tint:#f0fdf4;--deep:#14532d;--pop:#F59E0B;--ring:#1665342e;--glow1:#F59E0B1f;--glow2:#1665340f;--btn:#166534;--btn-ink:#fff}
+:root[data-brand=b]{--band:#FEFEFE;--hdr-ink:#1F2937;--hdr-mute:#64748b;--acc:#2563EB;--acc2:#2563EB;--tint:#eff6ff;--deep:#1F2937;--pop:#22d3ee;--ring:#2563eb2e;--glow1:#06B6D41a;--glow2:#2563EB0f;--btn:#2563EB;--btn-ink:#fff}
+:root[data-brand=c]{--band:#FEFEFE;--hdr-ink:#14283F;--hdr-mute:#64748b;--acc:#14283F;--acc2:#059669;--tint:#ecfdf5;--deep:#14283F;--pop:#D4AF37;--ring:#10b9812e;--glow1:#D4AF371f;--glow2:#10B9810f;--btn:#14283F;--btn-ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,tr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:var(--hdr-ink);padding:calc(24px + env(safe-area-inset-top)) 0 96px;background-image:radial-gradient(900px 300px at 85% -40%,var(--glow1),transparent 70%),radial-gradient(700px 260px at 0% 120%,var(--glow2),transparent 70%)}
+:root[data-brand] header{border-bottom:1px solid var(--line)}
+.blogo{display:none;height:clamp(52px,8vw,80px);width:auto}
+:root[data-brand=a] .bl-a,:root[data-brand=b] .bl-b,:root[data-brand=c] .bl-c{display:block}
+:root[data-brand] .brand .logo,:root[data-brand] .brand h1{display:none}
+:root[data-brand] .brand{flex-direction:column;align-items:flex-start;gap:2px}
+:root[data-brand] header p{margin:0 0 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#f43f5e,#be123c);display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 #ffffff40,0 8px 20px -6px #e11d4880}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:var(--hdr-mute);font-size:15px}
+.add{background:var(--btn);color:var(--btn-ink);font-size:15px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 24px -8px #0008}
+.add:hover{filter:brightness(.95);transform:translateY(-1px)}
+:root[data-brand] .add span{background:#ffffff33}
+.hbtns{display:flex;gap:10px;align-items:center}
+.gear{width:46px;padding:0;display:grid;place-items:center;background:var(--soft);color:var(--hdr-ink);border:1px solid var(--line)}
+.gear:hover{background:var(--panel)}
+.add span{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--acc);color:#fff;font-size:16px;line-height:1}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:-64px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow),var(--hl)}
+.card .lbl{color:var(--mute);font-size:13.5px;font-weight:500}
+.card .num{font-size:44px;font-weight:800;margin:14px 0 6px}
+.card .sub{font-size:13.5px;color:var(--mute)}
+.card .ic{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.ic-a{background:light-dark(#f1f5f9,#1e293b);color:light-dark(#334155,#cbd5e1)}
+.ic-b{background:light-dark(#fef3c7,#3a2a0a);color:light-dark(#b45309,#fcd34d)}
+.ic-c{background:light-dark(#ffe4e6,#3b0d18);color:var(--acc2)}
+.ic-d{background:light-dark(#ffedd5,#3a1d08);color:light-dark(#c2410c,#fdba74)}
+.card.hi .num{color:var(--acc2)}
+.pipe{display:flex;gap:3px;height:8px;margin-top:16px}
+.pipe span{border-radius:4px;transition:width .3s}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9.5 20v-6h5v6"/></svg></div>
+      <img class="blogo bl-c" src="logo-c.png" alt="KeyStrides">
+    </div>
+    <div class="hbtns"><button class="gear" id="setBtn" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="add" id="addBtn"><span aria-hidden="true">+</span>Add Lead</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="metrics" aria-label="Summary">
+    <div class="card"><div class="ic ic-a" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></div><div class="lbl">Total Leads</div><div class="num" id="mTotal">–</div><div class="sub" id="mTotalSub">&nbsp;</div><div class="pipe" id="pipe"></div></div>
+    <div class="card"><div class="ic ic-b" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="lbl">Active Viewings</div><div class="num" id="mView">–</div><div class="sub" id="mViewSub">&nbsp;</div></div>
+    <div class="card hi"><div class="ic ic-c" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></div><div class="lbl">Closed Deals</div><div class="num" id="mClosed">–</div><div class="sub" id="mClosedSub">&nbsp;</div></div>
+    <div class="card"><div class="ic ic-d" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div><div class="lbl">Follow-Ups Due</div><div class="num" id="mDue">–</div><div class="sub" id="mDueSub">&nbsp;</div></div>
+  </section>
+
+<style>
+.list{margin:28px 0 56px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow),var(--hl)}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:22px 26px}
+.bar h2{font-size:21px;font-weight:700}
+.bar p{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools input,.tools select{height:42px;border:1px solid var(--line);border-radius:11px;background:var(--soft);padding:0 14px;font-size:15px;transition:border-color .15s,background .15s}
+.tools input{width:min(280px,100%);padding-left:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center}
+.tools input:hover,.tools select:hover{border-color:light-dark(#cbd5e1,#334155)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12.5px;color:var(--mute);font-weight:500;padding:11px 16px;background:var(--soft);border-block:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{padding-left:26px}th:last-child,td:last-child{padding-right:20px}
+td{padding:16px;border-top:1px solid var(--line);vertical-align:middle;transition:background .18s}
+tbody tr:first-child td{border-top:0}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--hover)}
+tr.row.sel td{background:var(--tint)}
+tr.row.sel td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.who{display:flex;align-items:center;gap:14px}
+.thumb{width:56px;height:44px;border-radius:10px;overflow:hidden;flex:none;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
+.thumb svg{display:block;width:100%;height:100%}
+tr.row:hover .thumb{transform:scale(1.05)}
+.name{font-weight:600;color:var(--ink)}
+.since{font-size:12.5px;color:var(--mute)}
+.contact a{color:inherit;text-decoration:none;display:block;overflow-wrap:anywhere}
+.contact a:hover{color:var(--acc2)}
+.contact .ph{color:var(--mute);font-size:13.5px}
+.c-prop{color:light-dark(#334155,#cbd5e1)}
+.budget,.comm{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.comm b{color:var(--ink);font-weight:700}
+.comm small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+.stage{appearance:none;border:1px solid transparent;border-radius:999px;padding:5px 30px 5px 24px;font-size:13px;font-weight:600;min-height:32px;cursor:pointer;background-image:radial-gradient(circle at 12px 50%,currentColor 3px,transparent 3.6px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2394a3b8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:0 0,right 11px center;transition:filter .15s}
+.stage:hover{filter:brightness(.97)}
+.s-New{background-color:light-dark(#f1f5f9,#1e293b);color:light-dark(#475569,#cbd5e1);border-color:light-dark(#e2e8f0,#334155)}
+.s-Contacted{background-color:light-dark(#e0f2fe,#0c2a3f);color:light-dark(#0369a1,#7dd3fc);border-color:light-dark(#bae6fd,#0c4a6e)}
+.s-Viewing{background-color:light-dark(#fef3c7,#33260a);color:light-dark(#b45309,#fcd34d);border-color:light-dark(#fde68a,#713f12)}
+.s-Offer{background-color:light-dark(#ede9fe,#251c45);color:light-dark(#6d28d9,#c4b5fd);border-color:light-dark(#ddd6fe,#4c1d95)}
+.s-Closed{background-color:light-dark(#dcfce7,#0d2e1d);color:light-dark(#15803d,#86efac);border-color:light-dark(#bbf7d0,#14532d)}
+.stage option{background:var(--panel);color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-over{background:light-dark(#fff1f2,#3b0d18);color:light-dark(#be123c,#fda4af);border-color:light-dark(#fecdd3,#881337)}
+.t-today{background:light-dark(#fff7ed,#3a1d08);color:light-dark(#c2410c,#fdba74);border-color:light-dark(#fed7aa,#7c2d12)}
+.t-up{background:light-dark(#eff6ff,#0f1f3d);color:light-dark(#1d4ed8,#93c5fd);border-color:light-dark(#bfdbfe,#1e3a8a)}
+.t-none{background:var(--soft);color:var(--mute);border-color:var(--line)}
+.fdate{display:block;font-size:12.5px;color:var(--mute);margin-top:5px;white-space:nowrap}
+.acts{display:flex;gap:2px;justify-content:flex-end;opacity:.75;transition:opacity .15s}
+tr.row:hover .acts,tr.row:focus-within .acts{opacity:1}
+.icon{width:38px;min-height:38px;padding:0;display:grid;place-items:center;background:transparent;color:var(--mute);border-radius:10px}
+.icon:hover{background:light-dark(#f1f5f9,#1e293b);color:var(--ink)}
+.icon.del:hover{color:#e11d48;background:light-dark(#fff1f2,#3b0d18)}
+.empty{padding:64px 20px;text-align:center;color:var(--mute);cursor:default}
+.empty .eic{width:64px;height:64px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);color:var(--mute)}
+.empty b{display:block;color:var(--ink);font:700 18px/1.2 "Plus Jakarta Sans",Inter,sans-serif;margin-bottom:6px}
+.empty span{display:block;max-width:360px;margin:0 auto;font-size:14.5px}
+.spin{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--acc);margin:0 auto 12px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr.row{padding:18px 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px 12px;transition:background .18s}
+  tbody tr:first-child{border-top:0}
+  tr.row:hover{background:var(--hover)}
+  td,td:first-child,td:last-child{border:0;padding:0;background:none!important}
+  td.c-name{grid-column:1}td.c-act{grid-column:2;grid-row:1}
+  td.c-contact,td.c-prop,td.c-budget,td.c-stage,td.c-fu,td.c-comm{grid-column:1/-1;padding-left:70px}
+  td.c-prop::before{content:"Wants: ";color:var(--mute)}
+  td.c-budget::before{content:"Budget: ";color:var(--mute);font-weight:400}
+  td.c-comm::before{content:"Est. commission: ";color:var(--mute);font-weight:400}
+  .comm small{display:inline;margin-left:6px}
+  .fdate{display:inline;margin-left:8px}
+  .acts{opacity:1}
+}
+@media(max-width:480px){td.c-contact,td.c-prop,td.c-budget,td.c-stage,td.c-fu,td.c-comm{padding-left:0}}
+</style>
+  <section class="list">
+    <div class="bar">
+      <div><h2>Lead List</h2><p>Click any client to open their property details</p></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search name, email, property" aria-label="Search leads">
+        <select id="f" aria-label="Filter leads"><option value="">All leads</option><option value="_due">Follow-ups due</option></select>
+      </div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Client</th><th>Contact Details</th><th>Property Interest</th><th>Budget Range</th><th>Pipeline Stage</th><th>Next Follow-Up</th><th>Est. Commission</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="8" class="empty"><div class="spin"></div>Loading your leads…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(580px,calc(100% - 24px));background:var(--panel);color:var(--ink);box-shadow:0 40px 100px -20px #0f172a99}
+dialog::backdrop{background:#0f172a8c;backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .2s ease-out}
+@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 28px 8px}
+.mh h2{font-size:22px;font-weight:700}
+.mh p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 28px}
+.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:light-dark(#334155,#cbd5e1)}
+input,select.fi,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--soft);padding:0 13px;font-size:16px;transition:border-color .15s,background .15s,box-shadow .15s}
+input,select.fi{height:46px}
+input:hover,select.fi:hover,textarea:hover{border-color:light-dark(#cbd5e1,#334155)}
+input:focus,select.fi:focus,textarea:focus{background:var(--panel);border-color:var(--acc);box-shadow:0 0 0 4px var(--ring);outline:0}
+input::placeholder,textarea::placeholder{color:light-dark(#94a3b8,#64748b)}
+.err{color:#e11d48;font-size:14px;min-height:20px;padding:0 28px}
+.mf{display:flex;justify-content:flex-end;gap:10px;padding:14px 28px 24px}
+.ghost{background:var(--panel);border:1px solid var(--line)}
+.ghost:hover{background:var(--soft)}
+.primary{background:light-dark(#0f172a,#f1f5f9);color:light-dark(#fff,#0f172a);padding:0 22px}
+.primary:hover{background:light-dark(#1e293b,#fff)}
+.danger{background:#e11d48;color:#fff}.danger:hover{background:#be123c}
+@media(max-width:520px){.grid{grid-template-columns:1fr}dialog.side{border-radius:0}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,160%);background:#0f172a;color:#f1f5f9;border:1px solid #1e293b;border-radius:14px;padding:8px 8px 8px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px -10px #0009;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:10;max-width:calc(100% - 24px);font-size:14.5px}
+.toast.on{transform:translate(-50%,0)}
+.toast button{background:#ffffff14;color:#fff;min-height:36px;font-size:14px}
+.toast button:hover{background:#ffffff26}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:-40px 0 36px}
+</style>
+<p class="note wrap" id="note"></p>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" novalidate>
+    <div class="mh"><div><h2 id="dlgTitle">Add lead</h2><p>Contact details and what they're looking for</p></div><button type="button" class="icon" id="xBtn" aria-label="Close">✕</button></div>
+    <div class="grid">
+      <div class="full"><label for="fName">Client name</label><input id="fName" required placeholder="e.g. Priya Sharma" autocomplete="off"></div>
+      <div><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="name@email.com" autocomplete="off"></div>
+      <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" placeholder="(416) 555-0123" autocomplete="off"></div>
+      <div class="full"><label for="fProp">Property interest</label><input id="fProp" placeholder="e.g. 3-Bed Suburban Home"></div>
+      <div><label for="fMin">Budget from ($)</label><input id="fMin" inputmode="numeric" placeholder="450000"></div>
+      <div><label for="fMax">Budget to ($)</label><input id="fMax" inputmode="numeric" placeholder="550000"></div>
+      <div><label for="fStage">Pipeline stage</label><select class="fi" id="fStage"></select></div>
+      <div><label for="fFu">Next follow-up date</label><input id="fFu" type="date"></div>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="mf"><button type="button" class="ghost nat" id="pickBtn" style="margin-right:auto">Import from Contacts</button><button type="button" class="ghost" id="cancelBtn">Cancel</button><button type="submit" class="primary" id="saveBtn">Save lead</button></div>
+  </form>
+</dialog>
+
+<dialog id="cdlg" aria-labelledby="cTitle" style="width:min(420px,calc(100% - 24px))">
+  <div style="padding:28px 28px 6px"><div style="width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:light-dark(#fff1f2,#3b0d18);color:#e11d48;margin-bottom:16px" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></div><h2 id="cTitle" style="font-size:20px">Delete this lead?</h2><p id="cText" style="color:var(--mute);margin:8px 0 0;font-size:14.5px"></p></div>
+  <div class="mf"><button class="ghost" id="cNo">Keep</button><button class="danger" id="cYes">Delete</button></div>
+</dialog>
+
+<style>
+dialog.side{max-width:100%;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(500px,100%);border-radius:22px 0 0 22px;border-right:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+dialog.side:not([open]){display:none}
+dialog.side[open]{animation:slide .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(48px);opacity:.3}}
+.hero{position:relative;height:210px;flex:none;color:#fff}
+.hero .art,.hero .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f172a33 0%,transparent 35%,#0f172acc 100%)}
+.hero .ht{position:absolute;left:28px;right:28px;bottom:22px;z-index:1}
+.hero h2{font-size:26px;font-weight:800;text-shadow:0 2px 12px #0006}
+.qa{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.qa a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;background:#ffffff26;backdrop-filter:blur(6px);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}.qa a:hover{background:#ffffff40}
+.nat{display:none}html.native .nat{display:inline-flex;align-items:center}
+.hero p{margin:6px 0 0;color:#e2e8f0;font-size:14px;text-shadow:0 1px 8px #0008}
+.hero .icon{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;color:#fff;background:#0f172a66;backdrop-filter:blur(6px)}
+.hero .icon:hover{background:#0f172aa6;color:#fff}
+.pbody{overflow-y:auto;flex:1;padding:18px 18px 28px;display:grid;gap:14px;align-content:start}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--hl)}
+.sec h3{font-size:15.5px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.money{position:relative}.money span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute)}.money input{padding-left:26px}
+.pct{position:relative}.pct span{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--mute)}.pct input{padding-right:32px}
+.commbox{margin-top:16px;background:var(--deep);background-image:radial-gradient(400px 140px at 100% 0%,#ffffff1a,transparent 70%);color:#fff;border-radius:14px;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;box-shadow:inset 0 1px 0 #ffffff14}
+.commbox .num{font-size:36px;font-weight:800;color:var(--pop);margin-top:6px}
+.commbox small{display:block;color:#94a3b8;font-size:13px}
+.commbox .lbl{font-size:12.5px;color:#94a3b8;font-weight:500}
+.vlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.vlist li{display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
+.vlist li::before{content:"";width:34px;height:34px;flex:none;border-radius:9px;background:light-dark(#fef3c7,#33260a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b45309' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='2' y='3' width='12' height='11' rx='2'/%3E%3Cpath d='M2 7h12M5.5 1.5v3M10.5 1.5v3'/%3E%3C/svg%3E") center no-repeat}
+.vlist li.past{opacity:.5}
+.vlist li.none{background:none;border:1px dashed var(--line);padding:14px;color:var(--mute);font-size:14px}
+.vlist li.none::before{background-color:var(--soft);filter:grayscale(1)}
+.vlist .when{flex:1;font-weight:500;font-variant-numeric:tabular-nums;font-size:14.5px}
+.vlist .rel{font-size:12.5px;color:var(--mute);font-weight:400;display:block}
+.vadd{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px}.vadd button{grid-column:1/-1}
+textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
+.saved{font-size:12.5px;font-weight:500;color:var(--mute);font-family:Inter,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.saved:not(:empty)::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+.saved.ing{color:light-dark(#c2410c,#fdba74)}.saved.ing::before{background:currentColor}
+.fuquick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fuquick button{min-height:34px;padding:0 12px;font-size:13px;font-weight:500;background:var(--soft);border:1px solid var(--line);border-radius:999px}
+.fuquick button:hover{background:var(--panel);border-color:light-dark(#cbd5e1,#334155)}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+</style>
+<dialog id="side" class="side" aria-labelledby="pName">
+  <div class="hero">
+    <div class="art" id="pArt"></div>
+    <button type="button" class="icon" id="pClose" aria-label="Close details">✕</button>
+    <div class="ht"><h2 id="pName">Lead</h2><p id="pSub"></p><div class="qa" id="pQuick"></div></div>
+  </div>
+  <div class="pbody">
+    <div class="sec">
+      <h3>Property details <span class="saved" id="pSaved"></span></h3>
+      <label for="pAddr">Property address</label>
+      <input id="pAddr" placeholder="e.g. 42 Maple Crescent, Oakville, ON" autocomplete="off">
+      <div class="two" style="margin-top:14px">
+        <div><label for="pPrice">Listing price</label><div class="money"><span>$</span><input id="pPrice" inputmode="numeric" placeholder="525,000"></div></div>
+        <div><label for="pRate">Commission rate</label><div class="pct"><input id="pRate" type="number" step="0.1" min="0" max="100" placeholder="2.5"><span>%</span></div></div>
+      </div>
+      <div class="commbox" aria-live="polite">
+        <div><div class="lbl">Estimated commission</div><div class="num" id="pComm">—</div></div>
+        <small id="pCommHow"></small>
+      </div>
+    </div>
+    <div class="sec">
+      <h3>Pipeline</h3>
+      <div class="two">
+        <div><label for="pStage">Stage</label><select class="fi" id="pStage"></select></div>
+        <div><label for="pFu">Next follow-up</label><input id="pFu" type="date"></div>
+      </div>
+      <div class="prow" style="margin-top:12px"><span id="pFuTag"></span></div>
+      <div class="fuquick" id="fuQuick"><button data-d="0">Today</button><button data-d="1">Tomorrow</button><button data-d="3">In 3 days</button><button data-d="7">Next week</button><button data-d="">Clear</button></div>
+    </div>
+    <div class="sec">
+      <h3>Scheduled viewings</h3>
+      <ul class="vlist" id="vList"></ul>
+      <div class="vadd"><input id="vDate" type="date" aria-label="Viewing date"><input id="vTime" type="time" value="10:00" aria-label="Viewing time"><button class="primary" id="vAdd">Add viewing</button></div>
+    </div>
+    <div class="sec">
+      <h3><label for="pNotes" style="margin:0;font-size:15.5px;color:inherit">Agent notes</label> <span class="saved" id="nSaved"></span></h3>
+      <textarea id="pNotes" placeholder="Must-haves, motivation, pre-approval status, what they liked at the last showing…"></textarea>
+    </div>
+  </div>
+</dialog>
+
+<style>
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;overflow-y:auto;padding:calc(32px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
+.gate.on{display:grid;place-items:center}
+.gbox{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px 24px;box-shadow:var(--shadow),var(--hl)}
+.gbox img{display:block;height:64px;width:auto;margin:0 auto 18px}
+.gbox h2{font-size:22px;text-align:center}
+.gbox p{color:var(--mute);font-size:14.5px;text-align:center;margin:8px 0 18px}
+.gbox form{display:grid;gap:14px}
+.gbox .primary{width:100%}
+.gbox .lnk{background:none;color:var(--acc2);min-height:40px;padding:0;font-weight:600;font-size:14.5px}
+.gbox .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gmsg{min-height:20px;font-size:14px;text-align:center;color:var(--acc2)}
+.gmsg.bad{color:#e11d48}
+.lockbox{text-align:center}
+.lockbox svg{color:var(--acc2);margin-bottom:12px}
+.setlist{display:grid;gap:4px;padding:8px 28px 4px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.setrow:last-child{border:0}
+.setrow b{font-weight:600;display:block}
+.setrow small{color:var(--mute);font-size:13px}
+.setrow input[type=time]{width:120px;height:42px}
+.sw2{appearance:none;width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex:none;border:0;transition:background .2s}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}
+.sw2:checked{background:var(--acc2)}.sw2:checked::after{transform:translateX(20px)}
+.links{display:flex;gap:16px;flex-wrap:wrap;padding:8px 28px 0;font-size:14px}
+.links a{color:var(--acc2)}
+</style>
+
+<div class="gate" id="auth" role="dialog" aria-labelledby="aTitle">
+  <div class="gbox">
+    <img src="logo-c.png" alt="KeyStrides">
+    <h2 id="aTitle">Sign in</h2>
+    <p id="aSub">Your leads stay in sync across your phone, tablet and computer.</p>
+    <form id="aForm" novalidate>
+      <div><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+      <button type="submit" class="primary" id="aGo">Sign in</button>
+      <div class="gmsg" id="aMsg" role="status"></div>
+      <div class="row"><button type="button" class="lnk" id="aSwitch">Create an account</button><button type="button" class="lnk" id="aForgot">Forgot password?</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="gate" id="lock" role="dialog" aria-labelledby="lTitle">
+  <div class="gbox lockbox">
+    <img src="logo-c.png" alt="KeyStrides">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <h2 id="lTitle">KeyStrides is locked</h2>
+    <p>Unlock with Face ID, Touch ID or your fingerprint to see your clients.</p>
+    <button class="primary" id="lGo" style="width:100%">Unlock</button>
+  </div>
+</div>
+
+<dialog id="setDlg" aria-labelledby="sTitle">
+  <div class="mh"><div><h2 id="sTitle">Settings</h2><p id="sWho"></p></div><button type="button" class="icon" id="sX" aria-label="Close">✕</button></div>
+  <div class="setlist">
+    <div class="setrow nat-row"><div><b>Follow-up reminders</b><small>A phone notification on each follow-up date</small></div><input type="time" id="sTime" value="09:00" aria-label="Reminder time"></div>
+    <div class="setrow nat-row"><div><b>Lock with Face ID / fingerprint</b><small>Asked when you open KeyStrides</small></div><input type="checkbox" class="sw2" id="sLock" aria-label="Lock with Face ID or fingerprint"></div>
+    <div class="setrow acct-row"><div><b>Sync</b><small id="sSync">Signed in</small></div><button class="ghost" id="sOut">Sign out</button></div>
+    <div class="setrow acct-row"><div><b>Delete account</b><small>Removes your account and every lead, permanently</small></div><button class="danger" id="sDel">Delete</button></div>
+  </div>
+  <div class="links"><a href="https://keystrides.ca/privacy">Privacy policy</a><a href="https://keystrides.ca/support">Support</a><span style="color:var(--mute)" id="sVer">Version 1.0.0</span></div>
+  <div class="mf"><button class="primary" id="sDone">Done</button></div>
+</dialog>
+
+<dialog id="ddlg" aria-labelledby="dTitle" style="width:min(420px,calc(100% - 24px))">
+  <div style="padding:28px 28px 6px"><h2 id="dTitle" style="font-size:20px">Delete your account?</h2><p style="color:var(--mute);margin:8px 0 0;font-size:14.5px">Your KeyStrides account and all of your leads, notes and viewings will be erased from our servers and this phone. This can't be undone.</p><p class="gmsg bad" id="dMsg"></p></div>
+  <div class="mf"><button class="ghost" id="dNo">Keep account</button><button class="danger" id="dYes">Delete everything</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const STAGES=[["New","New","#94a3b8"],["Contacted","Contacted","#38bdf8"],["Viewing","Viewing","#f59e0b"],["Offer Made","Offer","#8b5cf6"],["Closed","Closed","#22c55e"]];
+const DEF_RATE=2.5;
+const cls=s=>"s-"+(STAGES.find(x=>x[0]===s)||STAGES[0])[1];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.]/g,""));return isFinite(n)?n:null};
+const money=n=>n==null?"":n>=1e6?"$"+(+(n/1e6).toFixed(2))+"M":n>=1e3?"$"+Math.round(n/1e3)+"k":"$"+n;
+const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+const budget=l=>{const a=money(l.min),b=money(l.max);return a&&b?a+" – "+b:a?a+"+":b?"Up to "+b:"—"};
+const ago=t=>{if(!t)return"";const d=Math.floor((Date.now()-t)/864e5);return d<1?"Added today":d===1?"Added yesterday":"Added "+d+" days ago"};
+const rate=l=>l.rate==null||l.rate===""?DEF_RATE:+l.rate;
+const comm=l=>l.price?l.price*rate(l)/100:null;
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseYmd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dayDiff=s=>Math.round((parseYmd(s)-parseYmd(ymd(new Date())))/864e5);
+const fuState=l=>{if(!l.followUp)return{k:"none",t:"Not set"};const d=dayDiff(l.followUp);
+  return d<0?{k:"over",t:"Overdue · "+(-d)+"d"}:d===0?{k:"today",t:"Due today"}:{k:"up",t:d===1?"Tomorrow":"In "+d+" days"}};
+const fuTag=l=>{const s=fuState(l);return`<span class="tag t-${s.k}">${esc(s.t)}</span>`};
+const shortDate=s=>parseYmd(s).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+
+/* ---------- illustrated property image (visual only; built from numbers, never from user text) ---------- */
+const PALS=[
+ ["#dbeafe","#bcd0ea","#9fbf98","#f8fafc","#334155","#fde68a","#fff7d6"],
+ ["#fde4cf","#f2c4a6","#b5c79c","#fff7ed","#7c2d12","#fef3c7","#fffbeb"],
+ ["#e2e8f0","#c5d0de","#9db39a","#ffffff","#1e293b","#bae6fd","#ffffff"],
+ ["#ccfbf1","#a4ddd2","#97c19c","#f0fdfa","#115e59","#fef9c3","#fffbea"],
+ ["#1e293b","#334155","#2f4236","#cbd5e1","#0f172a","#fcd34d","#e2e8f0"],
+ ["#fce7f3","#efc6d9","#a9c39d","#fdf2f8","#831843","#fde68a","#fff7ed"]];
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function art(l){
+  const s=(l.property||"")+" "+(l.address||""),h=hash(l.id+"|"+(l.property||""));
+  const [sky,hill,ground,wall,roof,win,sun]=PALS[h%PALS.length];
+  const t=/condo|apartment|loft|tower|suite|unit/i.test(s)?"condo":/town|row/i.test(s)?"town":/duplex|investment|multi|triplex/i.test(s)?"duplex":"house";
+  const R=(x,y,w,hh,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="${r}" fill="${f}"/>`;
+  let b="";
+  if(t==="condo"){
+    b+=R(30,40,30,46,hill)+R(62,12,42,74,wall)+R(104,30,28,56,"#94a3b8")+R(62,12,42,5,roof);
+    for(let r=0;r<7;r++)for(let c=0;c<3;c++)b+=R(67+c*12.5,22+r*9,8,5,(r+c+h)%4?win:"#64748b",1);
+    for(let r=0;r<5;r++)b+=R(110,36+r*9,16,4,win,1);
+  }else if(t==="town"){
+    const cols=[wall,"#e2e8f0","#fde4cf"];
+    for(let i=0;i<3;i++){const x=34+i*32;b+=R(x,48,32,38,cols[(i+h)%3])+`<path d="M${x-2} 50 L${x+16} 32 L${x+34} 50Z" fill="${roof}"/>`+R(x+11,68,10,18,roof,1)+R(x+6,54,8,7,win,1)+R(x+18,54,8,7,win,1)}
+  }else if(t==="duplex"){
+    b+=R(34,44,92,42,wall)+`<path d="M28 46 L80 26 L132 46Z" fill="${roof}"/>`+R(78,44,4,42,"#cbd5e1");
+    for(const x of[44,98])b+=R(x,52,14,10,win,1)+R(x,68,10,18,roof,1)+R(x+16,68,10,9,win,1);
+  }else{
+    b+=R(52,50,58,36,wall)+`<path d="M44 52 L81 26 L118 52Z" fill="${roof}"/>`+R(96,30,7,14,roof)+R(74,66,13,20,roof,1)+R(58,58,12,10,win,1)+R(92,58,12,10,win,1);
+  }
+  const tree=`<circle cx="22" cy="70" r="11" fill="${ground}" opacity=".9"/><circle cx="28" cy="62" r="9" fill="${ground}"/>`+R(23,74,3,12,"#78716c")+`<circle cx="146" cy="74" r="8" fill="${ground}"/>`+R(145,78,2,8,"#78716c");
+  return`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${R(0,0,160,100,sky)}<circle cx="${120+h%25}" cy="${18+h%10}" r="9" fill="${sun}" opacity=".95"/><path d="M0 72 Q40 52 80 66 T160 60 V100 H0Z" fill="${hill}"/>${b}${tree}${R(0,86,160,14,ground)}${R(0,86,160,1.5,"#00000014")}</svg>`;
+}
+const EMPTY_IC=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9.5 20v-6h5v6"/></svg>`;
+const SEARCH_IC=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`;
+
+let leads=new Map(),db=null,local=false,editing=null,lastDeleted=null,tTimer=null,openId=null;
+const pending=new Map(),timers=new Map();
+
+$("f").innerHTML+=STAGES.map(s=>`<option>${s[0]}</option>`).join("");
+const stageOpts=STAGES.map(s=>`<option>${s[0]}</option>`).join("");
+$("fStage").innerHTML=stageOpts;$("pStage").innerHTML=stageOpts;
+
+function render(){
+  const all=[...leads.values()];
+  const q=$("q").value.trim().toLowerCase(),f=$("f").value;
+  const list=all.filter(l=>(!f||(f==="_due"?["over","today"].includes(fuState(l).k):l.stage===f))&&(!q||[l.name,l.email,l.phone,l.property,l.address].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>(b.created||0)-(a.created||0));
+  const count=s=>all.filter(l=>l.stage===s).length;
+  $("mTotal").textContent=all.length;
+  $("mTotalSub").textContent=count("New")+" new · "+count("Contacted")+" contacted";
+  $("mView").textContent=count("Viewing");
+  const upV=all.reduce((s,l)=>s+(l.viewings||[]).filter(v=>new Date(v)>new Date()).length,0);
+  $("mViewSub").textContent=upV+" upcoming showing"+(upV===1?"":"s")+" · "+count("Offer Made")+" offers";
+  const closed=all.filter(l=>l.stage==="Closed");
+  $("mClosed").textContent=closed.length;
+  const earned=closed.reduce((s,l)=>s+(comm(l)||0),0),pipe=all.filter(l=>l.stage!=="Closed").reduce((s,l)=>s+(comm(l)||0),0);
+  $("mClosedSub").textContent=all.length?usd.format(earned)+" earned · "+usd.format(pipe)+" in pipeline":"No leads yet";
+  const st=all.map(fuState),over=st.filter(s=>s.k==="over").length,today=st.filter(s=>s.k==="today").length,up=st.filter(s=>s.k==="up").length;
+  $("mDue").textContent=over+today;
+  $("mDueSub").textContent=over+" overdue · "+today+" today · "+up+" upcoming";
+  $("pipe").innerHTML=all.length?STAGES.filter(s=>count(s[0])).map(s=>`<span title="${s[0]}: ${count(s[0])}" style="width:${count(s[0])/all.length*100}%;background:${s[2]}"></span>`).join(""):"";
+  if(!list.length){
+    $("rows").innerHTML=all.length
+      ?`<tr><td colspan="8" class="empty"><div class="eic">${SEARCH_IC}</div><b>No leads match</b><span>Nothing fits that search or filter. Try another name, or switch the filter back to “All leads”.</span></td></tr>`
+      :`<tr><td colspan="8" class="empty"><div class="eic">${EMPTY_IC}</div><b>Your pipeline is empty</b><span>Add your first client with “Add Lead” at the top right. Their contact details, budget and follow-ups will all live here.</span></td></tr>`;
+    return;
+  }
+  $("rows").innerHTML=list.map(l=>{const c=comm(l);return`<tr class="row${l.id===openId?" sel":""}" data-id="${esc(l.id)}" tabindex="0" aria-label="Open details for ${esc(l.name)}">
+    <td class="c-name"><div class="who"><div class="thumb">${art(l)}</div><div><div class="name">${esc(l.name)}</div><div class="since">${esc(ago(l.created))}</div></div></div></td>
+    <td class="c-contact contact">${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:""}${l.phone?`<a class="ph" href="tel:${esc(l.phone.replace(/[^0-9+]/g,""))}">${esc(l.phone)}</a>`:""}${!l.email&&!l.phone?"—":""}</td>
+    <td class="c-prop">${esc(l.property||"—")}</td>
+    <td class="c-budget budget">${esc(budget(l))}</td>
+    <td class="c-stage"><select class="stage ${cls(l.stage)}" data-act="stage" aria-label="Pipeline stage for ${esc(l.name)}">${STAGES.map(s=>`<option${s[0]===l.stage?" selected":""}>${s[0]}</option>`).join("")}</select></td>
+    <td class="c-fu">${fuTag(l)}${l.followUp?`<span class="fdate">${esc(shortDate(l.followUp))}</span>`:""}</td>
+    <td class="c-comm comm">${c!=null?`<b>${esc(usd.format(c))}</b><small>${esc(rate(l))}% of ${esc(money(l.price))}</small>`:`<small>Add listing price</small>`}</td>
+    <td class="c-act"><div class="acts">
+      <button class="icon" data-act="view" aria-label="View details for ${esc(l.name)}" title="View Details"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button class="icon" data-act="edit" aria-label="Edit ${esc(l.name)}" title="Edit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <button class="icon del" data-act="del" aria-label="Delete ${esc(l.name)}" title="Delete"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button>
+    </div></td></tr>`}).join("");
+}
+
+/* ---------- storage: Supabase account sync when configured, on-device otherwise ---------- */
+const CFG=window.KS_CONFIG||{};
+const sb=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
+let session=null;
+const LKEY="keystrides-leads-v1",QKEY="keystrides-outbox-v1";
+const cacheKey=()=>LKEY+(session?":"+session.user.id:"");
+const outKey=()=>QKEY+(session?":"+session.user.id:"");
+function saveLocal(){try{localStorage.setItem(cacheKey(),JSON.stringify([...leads.values()]))}catch(e){}}
+function loadLocal(){try{return JSON.parse(localStorage.getItem(cacheKey())||"[]")}catch(e){return[]}}
+let outbox=[];
+const loadOutbox=()=>{try{outbox=JSON.parse(localStorage.getItem(outKey())||"[]")}catch(e){outbox=[]}};
+const saveOutbox=()=>{try{localStorage.setItem(outKey(),JSON.stringify(outbox))}catch(e){}};
+const setSync=t=>{$("note").textContent=t};
+function queue(op){outbox=outbox.filter(o=>o.id!==op.id);outbox.push(op);saveOutbox();flushOutbox()}
+let flushing=false;
+async function flushOutbox(){
+  if(!sb||!session||flushing)return;
+  flushing=true;
+  try{
+    while(outbox.length){
+      const o=outbox[0];
+      const r=o.t==="set"
+        ?await sb.from("leads").upsert({id:o.id,user_id:session.user.id,data:o.l,updated_at:new Date().toISOString()})
+        :await sb.from("leads").delete().eq("id",o.id);
+      if(r.error)throw r.error;
+      outbox.shift();saveOutbox();
+    }
+    setSync("");
+  }catch(e){setSync("Offline: your changes are saved on this phone and will sync when you're back online.")}
+  finally{flushing=false}
+}
+async function pull(){
+  if(!sb||!session)return;
+  const {data,error}=await sb.from("leads").select("id,data");
+  if(error){setSync("Offline: showing the copy saved on this phone.");return}
+  const queued=new Map(outbox.map(o=>[o.id,o]));
+  const m=new Map();
+  for(const r of data){if(!queued.has(r.id))m.set(r.id,pending.get(r.id)||{...r.data,id:r.id})}
+  for(const o of outbox)if(o.t==="set")m.set(o.id,o.l);
+  leads=m;saveLocal();render();refreshPanel();reschedule();
+}
+async function write(l){
+  saveLocal();reschedule();
+  if(sb&&session)queue({t:"set",id:l.id,l});
+  return true;
+}
+async function put(l){leads.set(l.id,l);render();refreshPanel();await write(l)}
+function putSoon(l,ind){
+  leads.set(l.id,l);pending.set(l.id,l);render();refreshPanel();
+  setSaved(ind,"Saving…");
+  clearTimeout(timers.get(l.id));
+  timers.set(l.id,setTimeout(async()=>{const v=pending.get(l.id);pending.delete(l.id);timers.delete(l.id);if(v&&leads.has(v.id)&&await write(v))setSaved(ind,"Saved")},600));
+}
+function flush(){for(const[id,t]of timers){clearTimeout(t);const v=pending.get(id);pending.delete(id);if(v&&leads.has(id))write(v)}timers.clear()}
+async function remove(id){
+  clearTimeout(timers.get(id));timers.delete(id);pending.delete(id);
+  leads.delete(id);if(openId===id)$("side").close();render();
+  saveLocal();reschedule();
+  if(sb&&session)queue({t:"del",id});
+}
+function startData(){
+  loadOutbox();
+  leads=new Map(loadLocal().map(l=>[l.id,l]));
+  render();reschedule();
+  if(sb&&session)flushOutbox().then(pull);
+  else if(!sb)setSync("On-device mode: leads are saved on this phone only.");
+}
+
+/* ---------- add / edit modal ---------- */
+function openForm(l){
+  editing=l?l.id:null;
+  $("dlgTitle").textContent=l?"Edit lead":"Add lead";
+  $("saveBtn").textContent=l?"Save changes":"Save lead";
+  $("fName").value=l?.name||"";$("fEmail").value=l?.email||"";$("fPhone").value=l?.phone||"";
+  $("fProp").value=l?.property||"";$("fMin").value=l?.min??"";$("fMax").value=l?.max??"";
+  $("fStage").value=l?.stage||"New";$("fFu").value=l?.followUp||"";$("err").textContent="";
+  $("dlg").showModal();$("fName").focus();
+}
+const close=()=>$("dlg").close();
+$("addBtn").onclick=()=>openForm();
+$("xBtn").onclick=close;$("cancelBtn").onclick=close;
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("fName").value.trim(),email=$("fEmail").value.trim(),phone=$("fPhone").value.trim();
+  const min=num($("fMin").value),max=num($("fMax").value);
+  let err="";
+  if(!name)err="Please enter the client's name.";
+  else if(!email&&!phone)err="Add an email or a phone number.";
+  else if(email&&!$("fEmail").checkValidity())err="That email address doesn't look right.";
+  else if(min!=null&&max!=null&&min>max)err="Budget 'from' should be less than 'to'.";
+  if(err){$("err").textContent=err;return}
+  const old=editing?leads.get(editing):null;
+  const id=old?.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
+  put({...(old||{rate:DEF_RATE,viewings:[],notes:"",address:"",price:null}),id,name,email,phone,property:$("fProp").value.trim(),min,max,stage:$("fStage").value,followUp:$("fFu").value||"",created:old?.created||Date.now(),updated:Date.now()});
+  close();toast(old?"Lead updated":"Lead added",false);
+});
+
+/* ---------- details side panel ---------- */
+const side=$("side");
+function setSaved(el,t){if(!el)return;el.textContent=t;el.classList.toggle("ing",t==="Saving…")}
+function openPanel(id){
+  const l=leads.get(id);if(!l)return;
+  openId=id;
+  for(const[k,f]of[["pAddr",l.address||""],["pPrice",l.price?Number(l.price).toLocaleString("en-US"):""],["pRate",rate(l)],["pStage",l.stage],["pFu",l.followUp||""],["pNotes",l.notes||""]])$(k).value=f;
+  $("vDate").value="";setSaved($("pSaved"),"");setSaved($("nSaved"),l.notes?"Saved":"");
+  if(!side.open)side.showModal();
+  artKey="";refreshPanel();render();
+  $("pAddr").focus();
+}
+let artKey="";
+function refreshPanel(){
+  if(!openId||!side.open)return;
+  const l=leads.get(openId);if(!l){side.close();return}
+  const k=l.id+"|"+(l.property||"")+"|"+(l.address||"");
+  if(k!==artKey){artKey=k;$("pArt").innerHTML=art(l)}
+  $("pName").textContent=l.name;
+  {const ph=(l.phone||"").replace(/[^0-9+]/g,"");$("pQuick").innerHTML=(ph?`<a href="tel:${esc(ph)}">Call</a><a href="sms:${esc(ph)}">Text</a>`:"")+(l.email?`<a href="mailto:${esc(l.email)}">Email</a>`:"")}
+  $("pSub").textContent=[l.address||l.property,budget(l)!=="—"?"Budget "+budget(l):"",l.phone||l.email].filter(Boolean).join(" · ");
+  const a=document.activeElement;
+  const sync=(id,v)=>{const el=$(id);if(el!==a&&el.value!==String(v))el.value=v};
+  if(!pending.has(l.id)){sync("pAddr",l.address||"");sync("pPrice",l.price?Number(l.price).toLocaleString("en-US"):"");sync("pRate",rate(l));sync("pNotes",l.notes||"")}
+  sync("pStage",l.stage);sync("pFu",l.followUp||"");
+  const c=comm(l);
+  $("pComm").textContent=c!=null?usd.format(c):"—";
+  $("pCommHow").textContent=c!=null?rate(l)+"% × "+usd.format(l.price):"Add a listing price to see the estimate";
+  $("pFuTag").innerHTML=fuTag(l)+(l.followUp?` <span class="fdate" style="display:inline">${esc(shortDate(l.followUp))}</span>`:"");
+  const vs=(l.viewings||[]).slice().sort();
+  const now=new Date();
+  $("vList").innerHTML=vs.length?vs.map(v=>{const d=new Date(v),past=d<now,dd=dayDiff(ymd(d));
+    const rel=past?"Completed":dd===0?"Today":dd===1?"Tomorrow":"In "+dd+" days";
+    return`<li class="${past?"past":""}"><span class="when">${esc(d.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}<span class="rel">${esc(rel)}</span></span>${past?"":`<button class="icon nat" data-cal="${esc(v)}" aria-label="Add viewing to calendar" title="Add to calendar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M12 13v5M9.5 15.5h5"/></svg></button>`}<button class="icon del" data-v="${esc(v)}" aria-label="Remove viewing">✕</button></li>`}).join("")
+    :`<li class="none">No showings booked yet. Pick a date and time below, then tap Add viewing.</li>`;
+}
+const edit=(patch,ind)=>{const l=leads.get(openId);if(l)putSoon({...l,...patch,updated:Date.now()},ind)};
+$("pAddr").addEventListener("input",e=>edit({address:e.target.value},$("pSaved")));
+$("pPrice").addEventListener("input",e=>edit({price:num(e.target.value)},$("pSaved")));
+$("pPrice").addEventListener("blur",e=>{const n=num(e.target.value);e.target.value=n?n.toLocaleString("en-US"):""});
+$("pRate").addEventListener("input",e=>{const v=e.target.value;edit({rate:v===""?DEF_RATE:Math.min(100,Math.max(0,+v))},$("pSaved"))});
+$("pRate").addEventListener("blur",e=>{if(e.target.value==="")e.target.value=DEF_RATE});
+$("pNotes").addEventListener("input",e=>edit({notes:e.target.value},$("nSaved")));
+$("pStage").addEventListener("change",e=>edit({stage:e.target.value},$("pSaved")));
+$("pFu").addEventListener("change",e=>edit({followUp:e.target.value},$("pSaved")));
+$("fuQuick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  let v="";if(b.dataset.d!==""){const d=new Date();d.setDate(d.getDate()+ +b.dataset.d);v=ymd(d)}
+  edit({followUp:v},$("pSaved"))});
+function addViewing(){
+  const d=$("vDate").value;if(!d)return false;
+  const v=d+"T"+($("vTime").value||"10:00");
+  const l=leads.get(openId);if(!l)return false;
+  $("vDate").value="";
+  if((l.viewings||[]).includes(v)){toast("That viewing is already booked",false);return true}
+  edit({viewings:[...(l.viewings||[]),v]},$("pSaved"));
+  if(l.stage==="New"||l.stage==="Contacted")toast("Viewing added. Move to the “Viewing” stage?",false,"Move",()=>edit({stage:"Viewing"},$("pSaved")));
+  else toast("Viewing added",false);
+  return true;
+}
+$("vAdd").onclick=()=>{if(!addViewing()){$("vDate").focus();toast("Pick a date for the viewing first",false)}};
+for(const id of["vDate","vTime"])$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addViewing()}});
+$("vList").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;
+  const l=leads.get(openId);if(l)edit({viewings:(l.viewings||[]).filter(v=>v!==b.dataset.v)},$("pSaved"))});
+$("pClose").onclick=()=>side.close();
+side.addEventListener("click",e=>{if(e.target===side){const r=side.getBoundingClientRect();if(e.clientX<r.left)side.close()}});
+side.addEventListener("close",()=>{if(openId&&$("vDate").value)addViewing();flush();const id=openId;openId=null;render();document.querySelector(`tr[data-id="${CSS.escape(id||"")}"]`)?.focus()});
+addEventListener("pagehide",flush);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+
+/* ---------- row actions ---------- */
+$("rows").addEventListener("change",e=>{
+  if(e.target.dataset.act!=="stage")return;
+  const l=leads.get(e.target.closest("tr").dataset.id);if(!l)return;
+  put({...l,stage:e.target.value,updated:Date.now()});
+});
+let pendingDel=null;
+$("rows").addEventListener("click",e=>{
+  const tr=e.target.closest("tr.row");if(!tr)return;
+  const l=leads.get(tr.dataset.id);if(!l)return;
+  const b=e.target.closest("button[data-act]");
+  if(!b){if(!e.target.closest("a,select"))openPanel(l.id);return}
+  if(b.dataset.act==="view")openPanel(l.id);
+  if(b.dataset.act==="edit")openForm(l);
+  if(b.dataset.act==="del"){pendingDel=l;$("cText").textContent=l.name+" will be removed from your pipeline.";$("cdlg").showModal()}
+});
+$("rows").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr.row")){e.preventDefault();openPanel(e.target.dataset.id)}});
+$("cNo").onclick=()=>$("cdlg").close();
+$("cYes").onclick=()=>{$("cdlg").close();if(!pendingDel)return;lastDeleted=pendingDel;remove(pendingDel.id);toast(pendingDel.name+" deleted",true);pendingDel=null};
+
+let tAct=null;
+function toast(msg,undo,label,fn){
+  $("tMsg").textContent=msg;
+  tAct=undo?()=>{if(lastDeleted){put(lastDeleted);lastDeleted=null}}:fn||null;
+  $("tUndo").textContent=undo?"Undo":label||"";$("tUndo").style.display=tAct?"":"none";
+  $("toast").classList.add("on");clearTimeout(tTimer);
+  tTimer=setTimeout(()=>$("toast").classList.remove("on"),tAct?6000:2500);
+}
+$("tUndo").onclick=()=>{tAct?.();tAct=null;$("toast").classList.remove("on")};
+
+$("q").addEventListener("input",render);$("f").addEventListener("change",render);
+setInterval(()=>{render();refreshPanel()},60000);
+/* ---------- phone features (Capacitor plugins; skipped in a browser) ---------- */
+const Cap=window.Capacitor,native=!!(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()),PL=(Cap&&Cap.Plugins)||{};
+if(native)document.documentElement.classList.add("native");
+const PKEY="keystrides-prefs";
+let prefs={remindAt:"09:00",lock:false};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem(PKEY)||"{}"))}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify(prefs))}catch(e){}};
+const safe=p=>{try{return Promise.resolve(p).catch(()=>{})}catch(e){return Promise.resolve()}};
+
+/* follow-up reminders as local notifications */
+let rsT=null,askedLN=false;
+function reschedule(){clearTimeout(rsT);rsT=setTimeout(doSchedule,1200)}
+async function doSchedule(){
+  const LN=PL.LocalNotifications;if(!native||!LN)return;
+  try{
+    let perm=await LN.checkPermissions();
+    if(perm.display!=="granted"){
+      if(askedLN||![...leads.values()].some(l=>l.followUp))return;
+      askedLN=true;perm=await LN.requestPermissions();
+      if(perm.display!=="granted")return;
+    }
+    const pend=await LN.getPending();
+    if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const [hh,mm]=(prefs.remindAt||"09:00").split(":").map(Number),now=new Date();
+    const list=[...leads.values()].filter(l=>l.followUp&&l.stage!=="Closed")
+      .map(l=>{const d=parseYmd(l.followUp);d.setHours(hh,mm,0,0);return{l,d}})
+      .filter(x=>x.d>now).sort((a,b)=>a.d-b.d).slice(0,60)
+      .map(({l,d})=>({id:(hash(l.id)%2000000000)+1,title:"Follow up: "+l.name,
+        body:[l.property,l.phone||l.email].filter(Boolean).join(" · ")||"Open KeyStrides to see their details",
+        schedule:{at:d,allowWhileIdle:true},extra:{leadId:l.id}}));
+    if(list.length)await LN.schedule({notifications:list});
+  }catch(e){}
+}
+if(native&&PL.LocalNotifications)safe(PL.LocalNotifications.addListener("localNotificationActionPerformed",a=>{
+  const id=a&&a.notification&&a.notification.extra&&a.notification.extra.leadId;if(id&&leads.has(id))openPanel(id)}));
+
+/* viewings into the phone calendar */
+$("vList").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-cal]");if(!b||!PL.CapacitorCalendar)return;
+  const l=leads.get(openId);if(!l)return;
+  const d=new Date(b.dataset.cal);
+  try{
+    await PL.CapacitorCalendar.createEventWithPrompt({title:"Viewing: "+l.name,startDate:d.getTime(),endDate:d.getTime()+3600e3,
+      location:l.address||"",description:[l.property,l.phone,l.email].filter(Boolean).join("\n"),alerts:[-60]});
+  }catch(x){toast("Couldn't open the calendar. Check KeyStrides' calendar permission in Settings.",false)}
+});
+
+/* import a client from Contacts */
+$("pickBtn").onclick=async()=>{
+  if(!PL.Contacts)return;
+  try{
+    const r=await PL.Contacts.pickContact({projection:{name:true,phones:true,emails:true}});
+    const c=r&&r.contact;if(!c)return;
+    const nm=(c.name&&(c.name.display||[c.name.given,c.name.family].filter(Boolean).join(" ")))||"";
+    if(nm)$("fName").value=nm;
+    if(c.phones&&c.phones[0])$("fPhone").value=c.phones[0].number||"";
+    if(c.emails&&c.emails[0])$("fEmail").value=c.emails[0].address||"";
+  }catch(x){}
+};
+
+/* Face ID / fingerprint lock */
+let pausedAt=0;
+async function unlock(){
+  try{await PL.NativeBiometric.verifyIdentity({reason:"Unlock KeyStrides",title:"Unlock KeyStrides",subtitle:"Your client list is protected"});$("lock").classList.remove("on")}catch(e){}
+}
+function lockNow(){if(!native||!prefs.lock||!PL.NativeBiometric)return;$("lock").classList.add("on");unlock()}
+$("lGo").onclick=unlock;
+
+/* app lifecycle, connectivity, back button */
+if(native&&PL.App){
+  safe(PL.App.addListener("pause",()=>{pausedAt=Date.now();flush()}));
+  safe(PL.App.addListener("resume",()=>{if(pausedAt&&Date.now()-pausedAt>60000)lockNow();render();if(sb&&session)flushOutbox().then(pull)}));
+  safe(PL.App.addListener("backButton",()=>{
+    const open=[...document.querySelectorAll("dialog[open]")].pop();
+    if(open)open.close();else safe(PL.App.minimizeApp());
+  }));
+}
+if(PL.Network)safe(PL.Network.addListener("networkStatusChange",s=>{if(s.connected&&sb&&session)flushOutbox().then(pull)}));
+addEventListener("online",()=>{if(sb&&session)flushOutbox().then(pull)});
+
+/* settings */
+$("setBtn").onclick=()=>{
+  $("sWho").textContent=session?session.user.email:(sb?"":"On-device mode: leads stay on this phone");
+  document.querySelectorAll(".acct-row").forEach(r=>r.style.display=session?"":"none");
+  document.querySelectorAll(".nat-row").forEach(r=>r.style.display=native?"":"none");
+  $("sTime").value=prefs.remindAt;$("sLock").checked=!!prefs.lock;
+  $("sSync").textContent=outbox.length?outbox.length+" change"+(outbox.length===1?"":"s")+" waiting to sync":"All changes synced";
+  $("setDlg").showModal();
+};
+$("sX").onclick=()=>$("setDlg").close();$("sDone").onclick=()=>$("setDlg").close();
+$("sTime").onchange=e=>{prefs.remindAt=e.target.value||"09:00";savePrefs();reschedule()};
+$("sLock").onchange=async e=>{
+  if(e.target.checked){
+    try{
+      const r=await PL.NativeBiometric.isAvailable({useFallback:true});
+      if(!r.isAvailable)throw new Error("none");
+      await PL.NativeBiometric.verifyIdentity({reason:"Turn on the KeyStrides lock",title:"Turn on app lock"});
+      prefs.lock=true;
+    }catch(x){e.target.checked=false;prefs.lock=false;toast("Face ID or fingerprint isn't set up on this phone",false)}
+  }else prefs.lock=false;
+  savePrefs();
+};
+$("sOut").onclick=async()=>{flush();await flushOutbox();$("setDlg").close();await sb.auth.signOut()};
+$("sDel").onclick=()=>{$("dMsg").textContent="";$("ddlg").showModal()};
+$("dNo").onclick=()=>$("ddlg").close();
+$("dYes").onclick=async()=>{
+  $("dYes").disabled=true;
+  const {error}=await sb.rpc("delete_my_account");
+  $("dYes").disabled=false;
+  if(error){$("dMsg").textContent="Couldn't delete right now. Check your connection and try again.";return}
+  try{localStorage.removeItem(cacheKey());localStorage.removeItem(outKey())}catch(x){}
+  outbox=[];leads=new Map();
+  $("ddlg").close();$("setDlg").close();
+  await safe(sb.auth.signOut({scope:"local"}));
+  toast("Your account and all its leads have been deleted",false);
+};
+
+/* sign in / create account */
+let amode="in";
+const amsg=(t,bad)=>{$("aMsg").textContent=t;$("aMsg").classList.toggle("bad",!!bad)};
+const setMode=m=>{amode=m;$("aTitle").textContent=m==="in"?"Sign in":"Create your account";$("aGo").textContent=m==="in"?"Sign in":"Create account";
+  $("aSwitch").textContent=m==="in"?"Create an account":"I already have an account";$("aPass").autocomplete=m==="in"?"current-password":"new-password";amsg("")};
+$("aSwitch").onclick=()=>setMode(amode==="in"?"up":"in");
+$("aForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("aEmail").value.trim(),password=$("aPass").value;
+  if(!email||!$("aEmail").checkValidity())return amsg("Enter a valid email address.",1);
+  if(password.length<8)return amsg("Passwords need at least 8 characters.",1);
+  $("aGo").disabled=true;amsg(amode==="in"?"Signing in…":"Creating your account…");
+  const r=amode==="in"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+  $("aGo").disabled=false;
+  if(r.error)return amsg(r.error.message,1);
+  $("aPass").value="";
+  if(amode==="up"&&!r.data.session){setMode("in");amsg("Check your email to confirm your account, then sign in.")}else amsg("");
+});
+$("aForgot").onclick=async()=>{
+  const email=$("aEmail").value.trim();
+  if(!email)return amsg("Type your email above, then tap Forgot password.",1);
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:"https://keystrides.ca/reset"});
+  amsg(error?error.message:"We've emailed you a link to reset your password.",!!error);
+};
+function applyAuth(){
+  $("auth").classList.toggle("on",!session);
+  if(session)startData();else{leads=new Map();render()}
+}
+async function boot(){
+  if(PL.StatusBar)safe(PL.StatusBar.setStyle({style:"LIGHT"}));
+  if(prefs.lock)lockNow();
+  if(!sb){startData();if(PL.SplashScreen)safe(PL.SplashScreen.hide());return}
+  try{const {data}=await sb.auth.getSession();session=data.session}catch(e){session=null}
+  applyAuth();
+  sb.auth.onAuthStateChange((ev,s)=>{const changed=(s&&s.user&&s.user.id)!==(session&&session.user&&session.user.id);session=s;if(changed)setTimeout(applyAuth,0)});
+  if(PL.SplashScreen)safe(PL.SplashScreen.hide());
+}
+boot();
+
+}
+</script>
+</body>
+</html>
