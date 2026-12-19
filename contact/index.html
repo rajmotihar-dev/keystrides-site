@@ -100,8 +100,9 @@ footer a{margin:4px 8px;color:var(--mute);display:inline-block;white-space:nowra
 const INBOX="support@keystrides.ca";
 const $=id=>document.getElementById(id),f=$("f");
 const say=(t,ok)=>{$("msg").textContent=t;$("msg").className="msg "+(ok?"ok":"bad")};
-// Prefill the topic from a link like /contact/?topic=feedback
-const q=new URLSearchParams(location.search).get("topic");
+// Prefill the topic from a link like /contact/#feedback (older app versions use ?topic=feedback)
+const q=location.hash.slice(1)||new URLSearchParams(location.search).get("topic");
+if(location.search&&history.replaceState)history.replaceState(null,"",location.pathname+(q?"#"+q:""));
 if(q){const r=[...f.querySelectorAll('input[name=topic]')].find(x=>x.value.toLowerCase().startsWith(q.toLowerCase()));if(r)r.checked=true}
 f.addEventListener("submit",async e=>{
   e.preventDefault();
