@@ -168,14 +168,24 @@ tr.row:hover .acts,tr.row:focus-within .acts{opacity:1}
       <div><h2>Lead List</h2><p>Click any client to open their property details</p></div>
       <div class="tools">
         <input id="q" type="search" placeholder="Search name, email, property" aria-label="Search leads">
-        <select id="f" aria-label="Filter leads"><option value="">All leads</option><option value="_due">Follow-ups due</option></select>
+        <select id="f" aria-label="Filter by stage"><option value="">All stages</option></select>
       </div>
+      <div class="smart" id="smart" role="group" aria-label="Smart lists"></div>
     </div>
     <div class="scroll">
       <table>
         <thead><tr><th>Client</th><th>Contact Details</th><th>Property Interest</th><th>Budget Range</th><th>Pipeline Stage</th><th>Next Follow-Up</th><th>Est. Commission</th><th style="text-align:right">Actions</th></tr></thead>
         <tbody id="rows"><tr><td colspan="8" class="empty"><div class="spin"></div>Loading your leads…</td></tr></tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="reports" aria-labelledby="rTitle">
+    <h2 id="rTitle">Reports</h2>
+    <div class="rgrid">
+      <div class="card"><div class="lbl">This month</div><div class="month" id="rMonth"></div></div>
+      <div class="card"><div class="lbl">Pipeline by stage · leads and est. commission</div><div id="rPipe"></div></div>
+      <div class="card wide"><div class="lbl">Lead sources: which ones turn into deals</div><div class="scroll"><table class="src"><thead><tr><th>Source</th><th>Leads</th><th>Closed</th><th>Conversion</th><th>Commission</th></tr></thead><tbody id="rSrc"></tbody></table></div></div>
     </div>
   </section>
 </main>
@@ -219,6 +229,7 @@ input::placeholder,textarea::placeholder{color:light-dark(#94a3b8,#64748b)}
       <div class="full"><label for="fName">Client name</label><input id="fName" required placeholder="e.g. Priya Sharma" autocomplete="off"></div>
       <div><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="name@email.com" autocomplete="off"></div>
       <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" placeholder="(416) 555-0123" autocomplete="off"></div>
+      <div class="full"><label for="fSource">Lead source</label><select class="fi" id="fSource"><option value="">Choose…</option></select></div>
       <div class="full"><label for="fProp">Property interest</label><input id="fProp" placeholder="e.g. 3-Bed Suburban Home"></div>
       <div><label for="fMin">Budget from ($)</label><input id="fMin" inputmode="numeric" placeholder="450000"></div>
       <div><label for="fMax">Budget to ($)</label><input id="fMax" inputmode="numeric" placeholder="550000"></div>
@@ -308,9 +319,20 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
       <div class="fuquick" id="fuQuick"><button data-d="0">Today</button><button data-d="1">Tomorrow</button><button data-d="3">In 3 days</button><button data-d="7">Next week</button><button data-d="">Clear</button></div>
     </div>
     <div class="sec">
+      <h3>Action plan <span class="saved" id="planName"></span></h3>
+      <div class="planpick" id="planPick"><select class="fi" id="planSel" aria-label="Choose an action plan"><option value="">Choose a plan…</option></select><button class="primary" id="planGo">Start</button></div>
+      <ul class="steps" id="planSteps"></ul>
+      <button class="lnk" id="planStop" hidden>Stop this plan</button>
+    </div>
+    <div class="sec">
       <h3>Scheduled viewings</h3>
       <ul class="vlist" id="vList"></ul>
       <div class="vadd"><input id="vDate" type="date" aria-label="Viewing date"><input id="vTime" type="time" value="10:00" aria-label="Viewing time"><button class="primary" id="vAdd">Add viewing</button></div>
+    </div>
+    <div class="sec">
+      <h3>Activity <span class="saved" id="lastTouch"></span></h3>
+      <div class="actlog" id="actLog"><input id="actText" placeholder="What happened? (optional for calls, texts, emails)" aria-label="Activity details"><div class="actbtns"><button data-type="call">Call</button><button data-type="text">Text</button><button data-type="email">Email</button><button data-type="meeting">Meeting</button><button data-type="note">Note</button><button id="tplBtn" type="button" class="tplb">Send template</button></div></div>
+      <ul class="acts" id="actList"></ul>
     </div>
     <div class="sec">
       <h3><label for="pNotes" style="margin:0;font-size:15.5px;color:inherit">Agent notes</label> <span class="saved" id="nSaved"></span></h3>
@@ -347,6 +369,43 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
 .pnote{font-size:13px;color:var(--mute)}
 .perks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:14.5px}.perks li::before{content:"✓";color:var(--acc2);font-weight:700;margin-right:8px}
 .fine{font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0}
+.smart{flex-basis:100%;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink)}
+.chip b{margin-left:4px;color:var(--mute);font-weight:600}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}.chip.on b{color:#ffffffb3}
+.planpick{display:flex;gap:8px}.planpick[hidden]{display:none}.planpick select{flex:1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;background:var(--soft)}
+.steps li.due{border-color:#fdba74;background:#fff7ed}.steps li.done{opacity:.55}
+.steps label{flex:1;display:flex;gap:10px;align-items:center;margin:0;font-weight:400;cursor:pointer}
+.steps input{width:20px;height:20px;flex:none}
+.steps b{display:block;font-weight:600;font-size:14.5px}.steps small{color:var(--mute);font-size:12.5px}
+.steps a,.tpgo{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink)}
+.actlog input{margin-bottom:8px}
+.actbtns{display:flex;flex-wrap:wrap;gap:6px}
+.actbtns button{min-height:36px;padding:0 12px;font-size:13.5px;font-weight:500;background:var(--soft);border:1px solid var(--line);border-radius:999px}
+.actbtns .tplb{background:var(--acc);color:#fff;border-color:var(--acc)}
+.acts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px;max-height:340px;overflow-y:auto}
+.acts li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.acts li:last-child{border:0}.acts li.none{color:var(--mute);font-size:14px;border:0}
+.acts b{display:block;font-weight:500;font-size:14.5px}.acts small{color:var(--mute);font-size:12.5px}
+.ai{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--soft);color:var(--mute)}
+.ai-call,.ai-text,.ai-email,.ai-meeting{background:#ecfdf5;color:#059669}.ai-stage{background:#eff6ff;color:#1d4ed8}.ai-viewing{background:#fef3c7;color:#b45309}.ai-plan{background:#f1f5f9;color:#14283F}
+.tplist,.telist{list-style:none;margin:0;padding:8px 28px 20px;display:grid;gap:10px;max-height:65vh;overflow-y:auto}
+.tplist li{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tplist p{margin:4px 0 0;color:var(--mute);font-size:13.5px;white-space:pre-line}.tplist small{color:var(--mute);flex:none}
+.kind{font-size:11.5px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 8px}
+.telist li{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.telist textarea{min-height:110px}.te-del{justify-self:start;color:#e11d48;min-height:32px}
+.reports{margin:0 0 56px}.reports h2{font-size:21px;margin:0 0 14px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.rgrid .wide{grid-column:1/-1}
+.month{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.month div{background:var(--soft);border-radius:12px;padding:12px}
+.month span{display:block;font-size:13px;color:var(--mute)}.month b{font:800 24px/1.2 "Plus Jakarta Sans",Inter,sans-serif}
+.rrow{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px;font-size:13.5px}
+.rbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.rbar i{display:block;height:100%;border-radius:5px;min-width:2px}
+.rv{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.src{margin-top:8px}
+@media(max-width:900px){table.src{display:table}table.src thead{display:table-header-group}table.src tbody{display:table-row-group}table.src tr{display:table-row;padding:0}table.src th,table.src td{display:table-cell;padding:8px 10px;border-top:1px solid var(--line)}table.src th{border:0}}table.src th:first-child,table.src td:first-child{padding-left:0}
 .trialbar{background:#14283F;color:#e2e8f0;font-size:14px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
 .trialbar[hidden]{display:none}
 .trialbar button{min-height:34px;padding:0 14px;font-size:13.5px;background:#D4AF37;color:#14283F;border-radius:999px}
@@ -418,6 +477,8 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
 <dialog id="setDlg" aria-labelledby="sTitle">
   <div class="mh"><div><h2 id="sTitle">Settings</h2><p id="sWho"></p></div><button type="button" class="icon" id="sX" aria-label="Close">✕</button></div>
   <div class="setlist">
+    <div class="setrow"><div><b>Your name</b><small>Used to sign message templates</small></div><input id="sAgent" placeholder="Jordan Lee" style="width:160px" autocomplete="name"></div>
+    <div class="setrow"><div><b>Message templates</b><small>Texts and emails you send from a lead</small></div><button class="ghost" id="sTpl">Edit</button></div>
     <div class="setrow nat-row"><div><b>Follow-up reminders</b><small>A phone notification on each follow-up date</small></div><input type="time" id="sTime" value="09:00" aria-label="Reminder time"></div>
     <div class="setrow nat-row"><div><b>Lock with Face ID / fingerprint</b><small>Asked when you open KeyStrides</small></div><input type="checkbox" class="sw2" id="sLock" aria-label="Lock with Face ID or fingerprint"></div>
     <div class="setrow acct-row"><div><b>Plan</b><small id="sPlan">Checking…</small></div><button class="ghost" id="sPlanBtn">Manage</button></div>
@@ -433,6 +494,15 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
   <div class="mf"><button class="ghost" id="dNo">Keep account</button><button class="danger" id="dYes">Delete everything</button></div>
 </dialog>
 
+<dialog id="tpDlg" aria-labelledby="tpTitle">
+  <div class="mh"><div><h2 id="tpTitle">Send a template</h2><p>Opens your messages or email app with the text filled in</p></div><button type="button" class="icon" id="tpX" aria-label="Close">✕</button></div>
+  <ul class="tplist" id="tpList"></ul>
+</dialog>
+<dialog id="teDlg" aria-labelledby="teTitle" style="width:min(640px,calc(100% - 24px))">
+  <div class="mh"><div><h2 id="teTitle">Message templates</h2><p>Use {first_name}, {property}, {address} and {agent_name}; they're filled in for each lead</p></div><button type="button" class="icon" id="teX" aria-label="Close">✕</button></div>
+  <ul class="telist" id="teList"></ul>
+  <div class="mf"><button class="lnk" id="teReset" style="margin-right:auto">Restore defaults</button><button class="ghost" id="teAdd">Add template</button><button class="primary" id="teSave">Save</button></div>
+</dialog>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
 <script src="config.js"></script>
@@ -499,12 +569,14 @@ const pending=new Map(),timers=new Map();
 
 $("f").innerHTML+=STAGES.map(s=>`<option>${s[0]}</option>`).join("");
 const stageOpts=STAGES.map(s=>`<option>${s[0]}</option>`).join("");
-$("fStage").innerHTML=stageOpts;$("pStage").innerHTML=stageOpts;
+$("fStage").innerHTML=stageOpts;
+$("fSource").innerHTML+=["Website","Zillow","Realtor.ca","Referral","Past client","Open house","Sign call","Social media","Other"].map(x=>`<option>${x}</option>`).join("");$("pStage").innerHTML=stageOpts;
 
 function render(){
   const all=[...leads.values()];
+  renderSmart(all);renderReports(all);
   const q=$("q").value.trim().toLowerCase(),f=$("f").value;
-  const list=all.filter(l=>(!f||(f==="_due"?["over","today"].includes(fuState(l).k):l.stage===f))&&(!q||[l.name,l.email,l.phone,l.property,l.address].join(" ").toLowerCase().includes(q)))
+  const list=all.filter(l=>smartOk(l)&&(!f||(f==="_due"?["over","today"].includes(fuState(l).k):l.stage===f))&&(!q||[l.name,l.email,l.phone,l.property,l.address].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(b.created||0)-(a.created||0));
   const count=s=>all.filter(l=>l.stage===s).length;
   $("mTotal").textContent=all.length;
@@ -527,7 +599,7 @@ function render(){
     return;
   }
   $("rows").innerHTML=list.map(l=>{const c=comm(l);return`<tr class="row${l.id===openId?" sel":""}" data-id="${esc(l.id)}" tabindex="0" aria-label="Open details for ${esc(l.name)}">
-    <td class="c-name"><div class="who"><div class="thumb">${art(l)}</div><div><div class="name">${esc(l.name)}</div><div class="since">${esc(ago(l.created))}</div></div></div></td>
+    <td class="c-name"><div class="who"><div class="thumb">${art(l)}</div><div><div class="name">${esc(l.name)}</div><div class="since">${esc(ago(l.created))}${l.source?" · "+esc(l.source):""}${l.plan?" · On plan":""}</div></div></div></td>
     <td class="c-contact contact">${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:""}${l.phone?`<a class="ph" href="tel:${esc(l.phone.replace(/[^0-9+]/g,""))}">${esc(l.phone)}</a>`:""}${!l.email&&!l.phone?"—":""}</td>
     <td class="c-prop">${esc(l.property||"—")}</td>
     <td class="c-budget budget">${esc(budget(l))}</td>
@@ -587,8 +659,9 @@ async function write(l){
   if(sb&&session)queue({t:"set",id:l.id,l});
   return true;
 }
-async function put(l){leads.set(l.id,l);render();refreshPanel();await write(l)}
+async function put(l){l=track(leads.get(l.id),l);leads.set(l.id,l);render();refreshPanel();await write(l)}
 function putSoon(l,ind){
+  l=track(leads.get(l.id),l);
   leads.set(l.id,l);pending.set(l.id,l);render();refreshPanel();
   setSaved(ind,"Saving…");
   clearTimeout(timers.get(l.id));
@@ -616,7 +689,7 @@ function openForm(l){
   $("saveBtn").textContent=l?"Save changes":"Save lead";
   $("fName").value=l?.name||"";$("fEmail").value=l?.email||"";$("fPhone").value=l?.phone||"";
   $("fProp").value=l?.property||"";$("fMin").value=l?.min??"";$("fMax").value=l?.max??"";
-  $("fStage").value=l?.stage||"New";$("fFu").value=l?.followUp||"";$("err").textContent="";
+  $("fStage").value=l?.stage||"New";$("fFu").value=l?.followUp||"";$("fSource").value=l?.source||"";$("err").textContent="";
   $("dlg").showModal();$("fName").focus();
 }
 const close=()=>$("dlg").close();
@@ -634,7 +707,7 @@ $("form").addEventListener("submit",e=>{
   if(err){$("err").textContent=err;return}
   const old=editing?leads.get(editing):null;
   const id=old?.id||(Date.now().toString(36)+Math.random().toString(36).slice(2,7));
-  put({...(old||{rate:DEF_RATE,viewings:[],notes:"",address:"",price:null}),id,name,email,phone,property:$("fProp").value.trim(),min,max,stage:$("fStage").value,followUp:$("fFu").value||"",created:old?.created||Date.now(),updated:Date.now()});
+  put({...(old||{rate:DEF_RATE,viewings:[],notes:"",address:"",price:null}),id,name,email,phone,property:$("fProp").value.trim(),source:$("fSource").value,min,max,stage:$("fStage").value,followUp:$("fFu").value||"",created:old?.created||Date.now(),updated:Date.now()});
   close();toast(old?"Lead updated":"Lead added",false);
 });
 
@@ -657,7 +730,7 @@ function refreshPanel(){
   const k=l.id+"|"+(l.property||"")+"|"+(l.address||"");
   if(k!==artKey){artKey=k;$("pArt").innerHTML=art(l)}
   $("pName").textContent=l.name;
-  {const ph=(l.phone||"").replace(/[^0-9+]/g,"");$("pQuick").innerHTML=(ph?`<a href="tel:${esc(ph)}">Call</a><a href="sms:${esc(ph)}">Text</a>`:"")+(l.email?`<a href="mailto:${esc(l.email)}">Email</a>`:"")}
+  {const ph=(l.phone||"").replace(/[^0-9+]/g,"");$("pQuick").innerHTML=(ph?`<a href="tel:${esc(ph)}" data-log="call">Call</a><a href="sms:${esc(ph)}" data-log="text">Text</a>`:"")+(l.email?`<a href="mailto:${esc(l.email)}" data-log="email">Email</a>`:"")+`<a href="#" id="tplBtn2" onclick="event.preventDefault();document.getElementById('tplBtn').click()">Templates</a>`}
   $("pSub").textContent=[l.address||l.property,budget(l)!=="—"?"Budget "+budget(l):"",l.phone||l.email].filter(Boolean).join(" · ");
   const a=document.activeElement;
   const sync=(id,v)=>{const el=$(id);if(el!==a&&el.value!==String(v))el.value=v};
@@ -673,6 +746,7 @@ function refreshPanel(){
     const rel=past?"Completed":dd===0?"Today":dd===1?"Tomorrow":"In "+dd+" days";
     return`<li class="${past?"past":""}"><span class="when">${esc(d.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}<span class="rel">${esc(rel)}</span></span>${past?"":`<button class="icon nat" data-cal="${esc(v)}" aria-label="Add viewing to calendar" title="Add to calendar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M12 13v5M9.5 15.5h5"/></svg></button>`}<button class="icon del" data-v="${esc(v)}" aria-label="Remove viewing">✕</button></li>`}).join("")
     :`<li class="none">No showings booked yet. Pick a date and time below, then tap Add viewing.</li>`;
+  refreshExtras(l);
 }
 const edit=(patch,ind)=>{const l=leads.get(openId);if(l)putSoon({...l,...patch,updated:Date.now()},ind)};
 $("pAddr").addEventListener("input",e=>edit({address:e.target.value},$("pSaved")));
@@ -855,6 +929,175 @@ $("dYes").onclick=async()=>{
   await safe(sb.auth.signOut({scope:"local"}));
   toast("Your account and all its leads have been deleted",false);
 };
+
+/* ---------- timeline, smart lists, action plans, templates, reports ---------- */
+const SOURCES=["Website","Zillow","Realtor.ca","Referral","Past client","Open house","Sign call","Social media","Other"];
+const ACT_ICON={created:"＋",stage:"→",call:"☎",text:"✉",email:"@",note:"✎",viewing:"⌂",plan:"✓",meeting:"◷"};
+const ACT_LABEL={call:"Called",text:"Texted",email:"Emailed",note:"Note",meeting:"Met"};
+const TOUCH=new Set(["call","text","email","note","meeting","plan"]);
+const lastTouch=l=>{let t=0;for(const a of l.activities||[])if(TOUCH.has(a.type)&&a.t>t)t=a.t;return t};
+const addAct=(l,type,text)=>({...l,activities:[...(l.activities||[]),{t:Date.now(),type,text}].slice(-300)});
+
+/* every save passes through here: logs stage changes and new viewings automatically */
+function track(prev,next){
+  if(!prev){if(next.stage==="Closed"&&!next.closedAt)next={...next,closedAt:next.created||Date.now()};if(!(next.activities||[]).length)next={...next,activities:[{t:next.created||Date.now(),type:"created",text:"Lead added"+(next.source?" from "+next.source:"")}]};return next}
+  if(prev.stage!==next.stage){next=addAct(next,"stage",prev.stage+" → "+next.stage);if(next.stage==="Closed"&&!next.closedAt)next={...next,closedAt:Date.now()}}
+  const pv=(prev.viewings||[]).length,nv=(next.viewings||[]).length;
+  if(nv>pv){const v=next.viewings[nv-1];next=addAct(next,"viewing","Viewing booked for "+new Date(v).toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}
+  return next;
+}
+
+/* smart lists */
+const DAY=864e5;
+const SMART=[
+  {id:"",name:"All",test:()=>true},
+  {id:"new",name:"New, not contacted",test:l=>l.stage!=="Closed"&&!lastTouch(l)},
+  {id:"due",name:"Follow-ups due",test:l=>["over","today"].includes(fuState(l).k)},
+  {id:"hot",name:"Hot",test:l=>l.stage==="Viewing"||l.stage==="Offer Made"},
+  {id:"quiet",name:"Gone quiet 14+ days",test:l=>l.stage!=="Closed"&&!!lastTouch(l)&&Date.now()-lastTouch(l)>14*DAY},
+  {id:"past",name:"Past clients to check in",test:l=>l.stage==="Closed"&&Date.now()-Math.max(lastTouch(l),l.closedAt||0,l.created||0)>90*DAY},
+];
+let smart="";
+function renderSmart(all){
+  $("smart").innerHTML=SMART.map(s=>{const n=all.filter(s.test).length;return`<button class="chip${s.id===smart?" on":""}" data-s="${s.id}" aria-pressed="${s.id===smart}">${esc(s.name)} <b>${n}</b></button>`}).join("");
+}
+const smartOk=l=>(SMART.find(s=>s.id===smart)||SMART[0]).test(l);
+$("smart").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;smart=b.dataset.s;render()});
+
+/* message templates */
+const TKEY="keystrides-templates";
+const DEFAULT_TEMPLATES=[
+  {id:"intro",kind:"text",name:"First contact",body:"Hi {first_name}, it's {agent_name}. Thanks for reaching out about {property}! When's a good time for a quick call this week?"},
+  {id:"listings",kind:"text",name:"New listings",body:"Hi {first_name}, a few new homes just came up that fit what you're looking for. Want me to send them over or book a showing?"},
+  {id:"checkin",kind:"text",name:"Quick check-in",body:"Hi {first_name}, just checking in. Anything new with your home search? I'm here when you're ready."},
+  {id:"thanks",kind:"text",name:"Thanks for the showing",body:"Thanks for coming out today, {first_name}! What did you think of {address}? Happy to answer any questions."},
+  {id:"guide",kind:"email",name:"Buyer guide",subject:"Your home buying game plan",body:"Hi {first_name},\n\nGreat speaking with you. Here's how we'll find your {property}:\n\n1. Confirm your pre-approval and budget\n2. Set up listing alerts that match what you want\n3. Tour the best options together\n4. Make a strong offer when the right one comes up\n\nReply with any questions, or a good time to talk.\n\n{agent_name}"},
+  {id:"cma",kind:"email",name:"Home value (sellers)",subject:"What your home could sell for",body:"Hi {first_name},\n\nThanks for asking about your home's value. I'm putting together a market analysis of recent sales near {address}. Could we book 20 minutes to walk through it?\n\n{agent_name}"},
+  {id:"market",kind:"email",name:"Market update",subject:"This month's market in your area",body:"Hi {first_name},\n\nA quick update on what's happening in the market and what it means for you. Let me know if you'd like the full numbers for your neighbourhood.\n\n{agent_name}"},
+];
+let templates=DEFAULT_TEMPLATES;
+try{const t=JSON.parse(localStorage.getItem(TKEY)||"null");if(Array.isArray(t)&&t.length)templates=t}catch(e){}
+const saveTemplates=()=>{try{localStorage.setItem(TKEY,JSON.stringify(templates))}catch(e){}};
+const fill=(s,l)=>String(s||"").replace(/\{(\w+)\}/g,(m,k)=>({first_name:(l.name||"").split(" ")[0]||"there",name:l.name||"",property:l.property||"your next home",address:l.address||"the property",agent_name:prefs.agentName||"your agent"}[k]??m));
+function msgLink(l,t){
+  const body=fill(t.body,l);
+  if(t.kind==="email"){if(!l.email)return null;return"mailto:"+encodeURIComponent(l.email)+"?subject="+encodeURIComponent(fill(t.subject||"",l))+"&body="+encodeURIComponent(body)}
+  const ph=(l.phone||"").replace(/[^0-9+]/g,"");if(!ph)return null;return"sms:"+ph+"?body="+encodeURIComponent(body);
+}
+
+/* action plans */
+const PLANS=[
+  {id:"buyer",name:"New buyer lead",steps:[[0,"call","Call to introduce yourself"],[1,"text","Text new listings","listings"],[3,"email","Email the buyer guide","guide"],[7,"call","Call about pre-approval"],[14,"text","Text a check-in","checkin"],[30,"email","Email a market update","market"]]},
+  {id:"seller",name:"New seller lead",steps:[[0,"call","Call to introduce yourself"],[1,"email","Email about home value","cma"],[3,"call","Call to book a listing appointment"],[7,"text","Text a check-in","checkin"],[14,"call","Follow-up call"],[30,"email","Email a market update","market"]]},
+  {id:"showing",name:"After a showing",steps:[[0,"text","Text thanks for the showing","thanks"],[1,"call","Call for feedback"],[3,"text","Text new listings","listings"]]},
+  {id:"past",name:"Past client nurture",steps:[[30,"text","Text a check-in","checkin"],[90,"call","Catch-up call"],[180,"email","Email a market update","market"],[365,"call","Home anniversary call"]]},
+];
+const addDays=(ymdStr,n)=>{const d=parseYmd(ymdStr);d.setDate(d.getDate()+n);return ymd(d)};
+function planInfo(l){
+  const p=l.plan&&PLANS.find(x=>x.id===l.plan.id);if(!p)return null;
+  const done=new Set(l.plan.done||[]);
+  const steps=p.steps.map((s,i)=>({i,day:s[0],type:s[1],text:s[2],tpl:s[3],date:addDays(l.plan.start,s[0]),done:done.has(i)}));
+  return{p,steps,next:steps.find(s=>!s.done)};
+}
+function planEdit(l,plan){
+  let next={...l,plan};
+  const info=planInfo(next);
+  next.followUp=info&&info.next?info.next.date:(plan?"":l.followUp);
+  return next;
+}
+$("planGo").onclick=()=>{
+  const l=leads.get(openId);if(!l)return;const id=$("planSel").value;if(!id)return;
+  const p=PLANS.find(x=>x.id===id);
+  const n=planEdit(addAct(l,"plan","Started action plan: "+p.name),{id,start:ymd(new Date()),done:[]});
+  put({...n,updated:Date.now()});toast("Action plan started. Next step set as the follow-up.",false);
+};
+$("planStop").onclick=()=>{const l=leads.get(openId);if(!l||!l.plan)return;put({...addAct(l,"plan","Stopped action plan"),plan:null,updated:Date.now()})};
+$("planSteps").addEventListener("click",e=>{
+  const l=leads.get(openId);if(!l||!l.plan)return;
+  const cb=e.target.closest("input[data-step]");
+  if(cb){
+    const i=+cb.dataset.step,info=planInfo(l),s=info.steps[i];
+    const done=new Set(l.plan.done||[]);cb.checked?done.add(i):done.delete(i);
+    let n=planEdit(l,{...l.plan,done:[...done]});
+    if(cb.checked)n=addAct(n,s.type==="call"?"call":s.type,s.text);
+    if(cb.checked&&!planInfo(n).next)n=addAct(n,"plan","Finished action plan: "+info.p.name);
+    put({...n,updated:Date.now()});return;
+  }
+  const go=e.target.closest("a[data-go]");
+  if(go){const i=+go.dataset.go,info=planInfo(l),s=info.steps[i];
+    setTimeout(()=>{const fresh=leads.get(l.id);const done=new Set(fresh.plan.done||[]);done.add(i);
+      let n=planEdit(addAct(fresh,s.type,s.text),{...fresh.plan,done:[...done]});put({...n,updated:Date.now()})},300);}
+});
+
+/* timeline */
+$("actLog").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-type]");if(!b)return;
+  const l=leads.get(openId);if(!l)return;
+  const txt=$("actText").value.trim();
+  if(b.dataset.type==="note"&&!txt){$("actText").focus();return}
+  put({...addAct(l,b.dataset.type,txt||ACT_LABEL[b.dataset.type]),updated:Date.now()});
+  $("actText").value="";
+});
+$("pQuick").addEventListener("click",e=>{
+  const a=e.target.closest("a[data-log]");if(!a)return;const l=leads.get(openId);if(!l)return;
+  const type=a.dataset.log;setTimeout(()=>put({...addAct(l,type,ACT_LABEL[type]),updated:Date.now()}),300);
+});
+$("tplBtn").onclick=()=>openTplPicker();
+function openTplPicker(){
+  const l=leads.get(openId);if(!l)return;
+  $("tpList").innerHTML=templates.map((t,i)=>{const href=msgLink(l,t);
+    return`<li><div><b>${esc(t.name)}</b> <span class="kind">${t.kind==="email"?"Email":"Text"}</span><p>${esc(fill(t.body,l)).slice(0,160)}${t.body.length>160?"…":""}</p></div>${href?`<a class="ghost tpgo" href="${esc(href)}" data-ti="${i}">${t.kind==="email"?"Open email":"Open text"}</a>`:`<small>No ${t.kind==="email"?"email address":"phone number"}</small>`}</li>`}).join("");
+  $("tpDlg").showModal();
+}
+$("tpList").addEventListener("click",e=>{const a=e.target.closest("a[data-ti]");if(!a)return;const l=leads.get(openId);const t=templates[+a.dataset.ti];
+  setTimeout(()=>{put({...addAct(leads.get(l.id),t.kind,(t.kind==="email"?"Emailed: ":"Texted: ")+t.name),updated:Date.now()});$("tpDlg").close()},300)});
+$("tpX").onclick=()=>$("tpDlg").close();
+
+function refreshExtras(l){
+  /* action plan */
+  const info=planInfo(l);
+  $("planPick").hidden=!!info;$("planStop").hidden=!info;
+  $("planSteps").innerHTML=info?info.steps.map(s=>{const href=s.tpl&&(()=>{const t=templates.find(x=>x.id===s.tpl);return t?msgLink(l,t):null})();
+    const dd=dayDiff(s.date),when=s.done?"Done":dd<0?"Overdue "+(-dd)+"d":dd===0?"Today":dd===1?"Tomorrow":shortDate(s.date);
+    return`<li class="${s.done?"done":dd<=0?"due":""}"><label><input type="checkbox" data-step="${s.i}"${s.done?" checked":""}><span><b>${esc(s.text)}</b><small>${esc(when)}</small></span></label>${href&&!s.done?`<a class="ghost" href="${esc(href)}" data-go="${s.i}">Send</a>`:""}</li>`}).join(""):"";
+  $("planName").textContent=info?info.p.name:"";
+  /* timeline */
+  const acts=(l.activities||[]).slice().reverse();
+  $("actList").innerHTML=acts.length?acts.slice(0,60).map(a=>`<li><span class="ai ai-${esc(a.type)}" aria-hidden="true">${ACT_ICON[a.type]||"•"}</span><div><b>${esc(a.text)}</b><small>${esc(new Date(a.t).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</small></div></li>`).join(""):`<li class="none">Nothing logged yet. Calls, texts and emails you make from here are added automatically.</li>`;
+  const lt=lastTouch(l);$("lastTouch").textContent=lt?"Last contact "+ago(lt).replace("Added ","").toLowerCase():"Not contacted yet";
+}
+
+/* reports */
+function renderReports(all){
+  const by=STAGES.map(s=>{const ls=all.filter(l=>l.stage===s[0]);return{name:s[0],color:s[2],n:ls.length,c:ls.reduce((t,l)=>t+(comm(l)||0),0)}});
+  const maxN=Math.max(1,...by.map(b=>b.n));
+  $("rPipe").innerHTML=by.map(b=>`<div class="rrow"><span class="rl">${esc(b.name)}</span><span class="rbar"><i style="width:${b.n/maxN*100}%;background:${b.color}"></i></span><span class="rv">${b.n} · ${esc(usd.format(b.c))}</span></div>`).join("");
+  const src={};for(const l of all){const k=l.source||"Not set";(src[k]=src[k]||{n:0,won:0,c:0}).n++;if(l.stage==="Closed"){src[k].won++;src[k].c+=comm(l)||0}}
+  const rows=Object.entries(src).sort((a,b)=>b[1].n-a[1].n);
+  $("rSrc").innerHTML=rows.length?rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.won}</td><td>${Math.round(v.won/v.n*100)}%</td><td>${esc(usd.format(v.c))}</td></tr>`).join(""):`<tr><td colspan="5" style="color:var(--mute)">Add a lead source to your leads to see which ones pay off.</td></tr>`;
+  const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
+  const newM=all.filter(l=>(l.created||0)>=m0).length,closedM=all.filter(l=>(l.closedAt||0)>=m0),earnM=closedM.reduce((t,l)=>t+(comm(l)||0),0);
+  const touches=all.reduce((t,l)=>t+(l.activities||[]).filter(a=>TOUCH.has(a.type)&&a.t>=m0).length,0);
+  $("rMonth").innerHTML=[["New leads",newM],["Contacts made",touches],["Deals closed",closedM.length],["Commission earned",usd.format(earnM)]].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+}
+
+/* settings: agent name + templates editor */
+$("sAgent").value=prefs.agentName||"";
+$("sAgent").addEventListener("input",e=>{prefs.agentName=e.target.value.trim();savePrefs()});
+$("sTpl").onclick=()=>{$("setDlg").close();openTplEditor()};
+function openTplEditor(){
+  $("teList").innerHTML=templates.map((t,i)=>`<li data-i="${i}"><div class="two"><input class="te-name" value="${esc(t.name)}" aria-label="Template name"><select class="te-kind fi" aria-label="Type"><option value="text"${t.kind==="text"?" selected":""}>Text</option><option value="email"${t.kind==="email"?" selected":""}>Email</option></select></div><input class="te-sub" value="${esc(t.subject||"")}" placeholder="Email subject" aria-label="Email subject"${t.kind==="email"?"":" hidden"}><textarea class="te-body" aria-label="Message">${esc(t.body)}</textarea><button class="lnk te-del" type="button">Delete</button></li>`).join("");
+  $("teDlg").showModal();
+}
+$("teList").addEventListener("change",e=>{if(e.target.classList.contains("te-kind"))e.target.closest("li").querySelector(".te-sub").hidden=e.target.value!=="email"});
+$("teList").addEventListener("click",e=>{if(e.target.classList.contains("te-del"))e.target.closest("li").remove()});
+$("teAdd").onclick=()=>{templates=collectTpl();templates.push({id:"t"+Date.now(),kind:"text",name:"New template",body:"Hi {first_name}, "});openTplEditor()};
+function collectTpl(){return[...$("teList").children].map((li,i)=>({id:(templates[+li.dataset.i]||{}).id||"t"+Date.now()+i,name:li.querySelector(".te-name").value.trim()||"Untitled",kind:li.querySelector(".te-kind").value,subject:li.querySelector(".te-sub").value,body:li.querySelector(".te-body").value}))}
+$("teSave").onclick=()=>{templates=collectTpl();saveTemplates();$("teDlg").close();toast("Templates saved",false)};
+$("teReset").onclick=()=>{templates=DEFAULT_TEMPLATES;saveTemplates();openTplEditor()};
+$("teX").onclick=()=>$("teDlg").close();
+
+$("planSel").innerHTML+=PLANS.map(p=>`<option value="${p.id}">${esc(p.name)} (${p.steps.length} steps)</option>`).join("");
 
 /* ---------- accounts: sign up, sign in, Google ---------- */
 const REDIRECT_NATIVE="ca.keystrides.app://auth-callback";
