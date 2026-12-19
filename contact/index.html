@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us · KeyStrides</title>
+<meta name="description" content="Questions, feedback or a problem with KeyStrides? Send us a message and we'll reply within one business day.">
+<link rel="icon" type="image/png" href="/logo-c.png">
+<style>
+:root{--navy:#14283F;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--soft:#f6f8fb;--em:#059669;--bad:#be123c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Inter,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0;color:var(--navy);letter-spacing:-.02em}
+a{color:var(--em)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav.top{border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+nav.top img{height:44px;display:block}
+nav.top .links{display:flex;gap:6px;align-items:center}
+nav.top .links a{text-decoration:none;color:var(--ink);font-weight:500;padding:10px 12px;border-radius:10px}
+nav.top .links a.cta{background:var(--navy);color:#fff}
+nav.top .links a:hover{background:var(--soft)}nav.top .links a.cta:hover{background:#1e3a5c}
+@media(max-width:560px){nav.top .links a:not(.cta){display:none}}
+main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;padding:56px 20px 72px}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:28px}}
+.intro h1{font-size:clamp(32px,4.6vw,46px);font-weight:800}
+.intro p{color:var(--mute);font-size:18px;margin:14px 0 0}
+.ways{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.ways li{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ways b{display:block;color:var(--navy)}
+.ways span{color:var(--mute);font-size:15px}
+form{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--soft);display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:#334155}
+input,select,textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;color:var(--ink)}
+input,select{height:48px}
+textarea{min-height:160px;padding:12px 14px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--em);box-shadow:0 0 0 4px #05966922}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topics label{margin:0;font-weight:500;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.topics input{width:auto;height:auto;accent-color:var(--em)}
+.topics label:has(input:checked){border-color:var(--em);background:#ecfdf5;color:#065f46}
+.hp{position:absolute;left:-5000px}
+button{height:52px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+button:hover{background:#1e3a5c}button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:24px;font-size:15px}.msg.ok{color:var(--em)}.msg.bad{color:var(--bad)}
+.fine{color:var(--mute);font-size:13px;margin:0}
+.done{display:none;text-align:center;padding:24px 8px}
+.done h2{font-size:28px;margin-bottom:8px}.done p{color:var(--mute);margin:0}
+form.sent>*:not(.done){display:none}form.sent .done{display:block}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--mute);font-size:14px}
+footer a{margin:4px 8px;color:var(--mute);display:inline-block;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="/"><img src="/logo-c.png" alt="KeyStrides home"></a><div class="links"><a href="/how-it-works/">How it works</a><a href="/how-it-works/#pricing">Pricing</a><a href="/contact/">Contact</a><a class="cta" href="/app/">Try it free</a></div></div></nav>
+
+<main class="wrap">
+  <div class="intro">
+    <h1>Get in touch</h1>
+    <p>A question, an idea for a feature, or something not working? Send us a message and we'll reply within one business day.</p>
+    <ul class="ways">
+      <li><b>Feedback and feature ideas</b><span>KeyStrides is new, and agents' suggestions shape what we build next.</span></li>
+      <li><b>Help with the app</b><span>Tell us what you were doing and what happened. Quick answers are on the <a href="/support">support page</a>.</span></li>
+      <li><b>Email us directly</b><span><a href="mailto:support@keystrides.ca">support@keystrides.ca</a></span></li>
+    </ul>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="two">
+      <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <div>
+      <label id="topicL">What's it about?</label>
+      <div class="topics" role="radiogroup" aria-labelledby="topicL">
+        <label><input type="radio" name="topic" value="Question" checked> Question</label>
+        <label><input type="radio" name="topic" value="Feedback or idea"> Feedback or idea</label>
+        <label><input type="radio" name="topic" value="Problem with the app"> Problem with the app</label>
+        <label><input type="radio" name="topic" value="Billing"> Billing</label>
+        <label><input type="radio" name="topic" value="Partnership"> Partnership</label>
+      </div>
+    </div>
+    <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="How can we help?"></textarea></div>
+    <input class="hp" type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" id="go">Send message</button>
+    <div class="msg" id="msg" role="status"></div>
+    <p class="fine">We use your details only to reply. Messages are delivered to our inbox by the FormSubmit service. See our <a href="/privacy">privacy policy</a>.</p>
+    <div class="done" id="done"><h2>Thanks, message sent</h2><p>We'll reply to <b id="doneEmail"></b> within one business day.</p></div>
+  </form>
+</main>
+
+<footer><a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/contact/">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></footer>
+
+<script>
+{
+// Where messages are delivered. The first message triggers a one-time activation email to this address.
+const INBOX="support@keystrides.ca";
+const $=id=>document.getElementById(id),f=$("f");
+const say=(t,ok)=>{$("msg").textContent=t;$("msg").className="msg "+(ok?"ok":"bad")};
+// Prefill the topic from a link like /contact/?topic=feedback
+const q=new URLSearchParams(location.search).get("topic");
+if(q){const r=[...f.querySelectorAll('input[name=topic]')].find(x=>x.value.toLowerCase().startsWith(q.toLowerCase()));if(r)r.checked=true}
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=$("name").value.trim(),email=$("email").value.trim(),message=$("message").value.trim();
+  const topic=f.querySelector('input[name=topic]:checked').value;
+  if(!name)return say("Please tell us your name."),$("name").focus();
+  if(!email||!$("email").checkValidity())return say("Please enter a valid email so we can reply."),$("email").focus();
+  if(message.length<5)return say("Please write a short message."),$("message").focus();
+  if($("hp").value)return; // spam bot
+  $("go").disabled=true;say("Sending…",true);
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+INBOX,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({name,email,topic,message,_subject:"KeyStrides contact: "+topic,_template:"table",_captcha:"false"})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||String(d.success)==="false")throw new Error(d.message||"failed");
+    $("doneEmail").textContent=email;f.classList.add("sent");
+  }catch(err){
+    say("Sorry, that didn't send. Please email us at "+INBOX+" instead.");
+  }finally{$("go").disabled=false}
+});
+}
+</script>
+</body>
+</html>
