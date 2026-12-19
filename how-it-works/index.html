@@ -47,41 +47,7 @@ nav.top .links a:hover{background:var(--soft)}nav.top .links a.cta:hover{backgro
     <source src="video/keystrides-how-it-works.mp4" type="video/mp4">
     Your browser can't play this video. <a href="video/keystrides-how-it-works.mp4">Download it</a> instead.
   </video>
-  <p>A one-minute narrated tour (turn your sound on). Prefer to go at your own pace? Step through it below.</p>
-</section>
-
-<style>
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:24px 20px 64px}
-@media(max-width:860px){.demo{grid-template-columns:1fr;gap:28px}}
-.phone{justify-self:center;width:min(330px,82vw);aspect-ratio:390/844;border-radius:46px;background:#0b1220;padding:12px;box-shadow:0 30px 80px -20px #14283f66,0 0 0 1px #1e293b inset;position:relative}
-.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0b1220;z-index:2}
-.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f1f5f9}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s ease}
-.screen img.on{opacity:1}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
-.step{border:1px solid transparent;border-radius:16px;cursor:pointer;transition:background .2s,border-color .2s}
-.step button{all:unset;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:14px 16px;width:100%;box-sizing:border-box;cursor:pointer;border-radius:16px}
-.step button:focus-visible{outline:2px solid var(--em);outline-offset:2px}
-.step .n{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--navy)}
-.step h3{font-size:17px;align-self:center}
-.step p{margin:0;color:var(--mute);font-size:15px;display:none}
-.step.on{background:var(--soft);border-color:var(--line)}
-.step.on .n{background:var(--navy);color:#fff}
-.step.on p{display:block}
-.bar{grid-column:2;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px;display:none}
-.step.on .bar{display:block}
-.bar i{display:block;height:100%;width:0;background:var(--em)}
-.controls{display:flex;gap:10px;align-items:center;margin-top:16px}
-.controls button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
-.controls button:hover{background:var(--soft)}
-.controls .count{color:var(--mute);font-size:14px;margin-left:auto}
-</style>
-<section class="demo wrap" aria-label="Product demo">
-  <div class="phone" aria-hidden="true"><div class="screen" id="screen"></div></div>
-  <div>
-    <ol class="steps" id="steps"></ol>
-    <div class="controls"><button id="prev" aria-label="Previous step">‹ Back</button><button id="play" aria-label="Pause the demo">Pause</button><button id="next" aria-label="Next step">Next ›</button><span class="count" id="count" aria-live="polite"></span></div>
-  </div>
+  <p>A one-minute narrated tour. Turn your sound on.</p>
 </section>
 
 <style>
@@ -145,45 +111,6 @@ footer a{margin:4px 8px;color:var(--mute);display:inline-block;white-space:nowra
 
 <footer><a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/contact/">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></footer>
 
-<script>
-{
-const STEPS=[
-  ["1-dashboard","Your pipeline at a glance","Open KeyStrides and see total leads, active viewings, closed deals with commission earned, and how many follow-ups are due today."],
-  ["2-add","Add a lead in seconds","Type a name and number, or import a client straight from your phone's contacts. Note where the lead came from so you can see which sources pay off."],
-  ["3-smart","Smart lists tell you who to call","One tap shows new leads you haven't contacted, follow-ups due today, hot buyers, clients who've gone quiet and past clients due a check-in."],
-  ["4-details","Every client's details in one place","Address, listing price and your commission rate, with the estimated commission worked out as you type. Call, text or email straight from here."],
-  ["5-plan","Action plans keep you on track","Start a plan like \"New buyer lead\" and KeyStrides schedules each call, text and email. Tick a step off and the next one becomes the follow-up date."],
-  ["6-activity","One timeline for every conversation","Calls, texts, emails, stage changes and viewings are logged automatically, so you always know when you last spoke and what was said."],
-  ["7-templates","Send the right message in one tap","Ready-made texts and emails fill in your client's name and property, then open in your messages or email app. Edit them to sound like you."],
-  ["8-reports","Know what's working","See leads and estimated commission at each stage, this month's results, and which lead sources actually turn into closed deals."],
-];
-const DUR=6000,$=id=>document.getElementById(id);
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-$("screen").innerHTML=STEPS.map((s,i)=>`<img src="img/${s[0]}.jpg" alt="" width="780" height="1688"${i?' loading="lazy"':''}>`).join("");
-$("steps").innerHTML=STEPS.map((s,i)=>`<li class="step"><button aria-label="Step ${i+1}: ${s[1]}"><span class="n">${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p><span class="bar"><i></i></span></button></li>`).join("");
-const imgs=[...$("screen").children],items=[...$("steps").children];
-let cur=0,playing=!reduce,t0=0,raf=0,elapsed=0;
-function show(i){
-  cur=(i+STEPS.length)%STEPS.length;
-  imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
-  items.forEach((it,k)=>{it.classList.toggle("on",k===cur);it.querySelector(".bar i").style.width="0"});
-  $("count").textContent=(cur+1)+" of "+STEPS.length;
-  imgs[(cur+1)%imgs.length].loading="eager";
-  elapsed=0;t0=performance.now();
-}
-function tick(now){
-  if(playing){elapsed=now-t0;const f=Math.min(1,elapsed/DUR);items[cur].querySelector(".bar i").style.width=(f*100)+"%";if(f>=1)show(cur+1)}
-  raf=requestAnimationFrame(tick);
-}
-function setPlay(p){playing=p;$("play").textContent=p?"Pause":"Play";$("play").setAttribute("aria-label",p?"Pause the demo":"Play the demo");t0=performance.now()-elapsed}
-items.forEach((it,k)=>it.querySelector("button").addEventListener("click",()=>{show(k);setPlay(false)}));
-$("prev").onclick=()=>{show(cur-1);setPlay(false)};
-$("next").onclick=()=>{show(cur+1);setPlay(false)};
-$("play").onclick=()=>setPlay(!playing);
-addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight"){show(cur+1);setPlay(false)}if(e.key==="ArrowLeft"){show(cur-1);setPlay(false)}});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)t0=performance.now()-elapsed});
-show(0);setPlay(playing);raf=requestAnimationFrame(tick);
-}
-</script>
+
 </body>
 </html>
