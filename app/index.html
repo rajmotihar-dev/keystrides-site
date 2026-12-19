@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FEFEFE">
-<link rel="icon" type="image/png" href="logo-c.png">
 <title>KeyStrides</title>
 <meta name="claude:search" content="KeyStrides, a lead tracker web app, here set up for real estate agents, styled like a premium SaaS dashboard in dark slate and white cards. Add, edit and delete client leads with contact details, budget, pill-badge pipeline stages and follow-up reminders tagged overdue, due today or upcoming. Each lead has an illustrated property image, and a side drawer shows address, listing price, viewing dates, auto-saving agent notes and an estimated commission; a simple real estate CRM.">
 <style>
@@ -424,6 +423,39 @@ table.src{margin-top:8px}
 .sw2:checked{background:var(--acc2)}.sw2:checked::after{transform:translateX(20px)}
 .links{display:flex;gap:16px;flex-wrap:wrap;padding:8px 28px 0;font-size:14px}
 .links a{color:var(--acc2)}
+
+/* import / export */
+.expb{display:flex;gap:8px}
+.impb{padding:8px 28px 4px;max-height:min(68vh,640px);overflow:auto}
+.drop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:34px 20px;border:2px dashed var(--line);border-radius:16px;background:var(--soft);color:var(--mute);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:#10b981;background:#ecfdf5}
+.drop svg{color:#059669}.drop b{color:var(--ink);font:700 17px/1.2 "Plus Jakarta Sans",Inter,sans-serif}.drop span{max-width:420px;font-size:14px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.imphelp{font-size:13.5px;color:var(--mute);margin:12px 2px 6px}
+.impfile{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:14px}
+.impfile b{word-break:break-all}
+.impopts{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:12px 2px;font-size:14px}
+.impopts label{display:flex;align-items:center;gap:8px}.impopts label[hidden],#impMap[hidden],#impPick[hidden],.impbusy[hidden]{display:none!important}
+.impopts .chk input{width:18px;height:18px;min-height:0;margin:0;accent-color:#059669;flex:none}.impopts .fi{width:auto;min-width:160px}
+.imph{font-size:15px;margin:14px 0 8px}
+.impcols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.impcols li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}
+.impcols li div{min-width:0}.impcols b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.impcols small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.impcols select{width:170px;flex:none;font-size:13.5px;padding:7px 8px}
+.impsum{margin:16px 2px 8px;font-size:14px;color:var(--mute)}.impsum b{color:#047857}
+.impprev{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.impprev table{width:100%;border-collapse:collapse;font-size:13px}
+.impprev th,.impprev td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.impprev th{background:var(--soft);font-weight:600;color:var(--mute)}
+.impprev tr:last-child td{border-bottom:0}
+.impmore,.impnone{margin:0;padding:10px 12px;font-size:13.5px;color:var(--mute)}
+.impbusy{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}
+.impbusy .spin{margin:0}
+#impErr{padding:0;margin:10px 2px 0}
+#impGo:disabled{opacity:.4;cursor:not-allowed}
+.impfile .lnk,.imphelp a{background:none;border:0;color:var(--acc2);font-weight:600;font-size:14px;padding:0;min-height:0;cursor:pointer;text-decoration:underline}
+@media (max-width:640px){.impb{padding:8px 18px 4px}.impcols{grid-template-columns:1fr}.impcols select{width:150px}}
 </style>
 
 <div class="gate" id="auth" role="dialog" aria-labelledby="aTitle">
@@ -479,6 +511,8 @@ table.src{margin-top:8px}
   <div class="setlist">
     <div class="setrow"><div><b>Your name</b><small>Used to sign message templates</small></div><input id="sAgent" placeholder="Jordan Lee" style="width:160px" autocomplete="name"></div>
     <div class="setrow"><div><b>Message templates</b><small>Texts and emails you send from a lead</small></div><button class="ghost" id="sTpl">Edit</button></div>
+    <div class="setrow"><div><b>Import leads</b><small>From Excel, CSV, text or PDF files</small></div><button class="ghost" id="sImp">Import</button></div>
+    <div class="setrow"><div><b>Export leads</b><small>A copy of all your leads to open in Excel or Google Sheets</small></div><div class="expb"><button class="ghost" id="sExpCsv">CSV</button><button class="ghost" id="sExpXlsx">Excel</button></div></div>
     <div class="setrow nat-row"><div><b>Follow-up reminders</b><small>A phone notification on each follow-up date</small></div><input type="time" id="sTime" value="09:00" aria-label="Reminder time"></div>
     <div class="setrow nat-row"><div><b>Lock with Face ID / fingerprint</b><small>Asked when you open KeyStrides</small></div><input type="checkbox" class="sw2" id="sLock" aria-label="Lock with Face ID or fingerprint"></div>
     <div class="setrow acct-row"><div><b>Plan</b><small id="sPlan">Checking…</small></div><button class="ghost" id="sPlanBtn">Manage</button></div>
@@ -487,6 +521,31 @@ table.src{margin-top:8px}
   </div>
   <div class="links"><a href="https://keystrides.ca/privacy">Privacy policy</a><a href="https://keystrides.ca/support">Support</a><a href="https://keystrides.ca/contact/?topic=feedback" target="_blank" rel="noopener">Send feedback</a><span style="color:var(--mute)" id="sVer">Version 1.0.0</span></div>
   <div class="mf"><button class="primary" id="sDone">Done</button></div>
+</dialog>
+
+<dialog id="impDlg" aria-labelledby="impTitle" style="width:min(780px,calc(100% - 24px))">
+  <div class="mh"><div><h2 id="impTitle">Import leads</h2><p id="impSub">Add many clients at once from a file</p></div><button type="button" class="icon" id="impX" aria-label="Close">✕</button></div>
+  <div class="impb">
+    <div id="impPick">
+      <label class="drop" id="impDrop" for="impFile">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 18v-6M9 15l3-3 3 3"/></svg>
+        <b>Choose a file</b><span>Excel (.xlsx), CSV, text (.txt) or PDF. A first row with column names like Name, Email and Phone works best.</span>
+        <input type="file" id="impFile" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.pdf,text/csv,text/plain,text/tab-separated-values,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      </label>
+      <p class="imphelp">Not sure how to lay it out? <a href="#" id="impSample">Download a sample spreadsheet</a>. Leads already in KeyStrides (same email or phone) are skipped.</p>
+    </div>
+    <div id="impMap" hidden>
+      <div class="impfile"><span>📄 <b id="impName"></b></span><button type="button" class="lnk" id="impAgain">Choose another file</button></div>
+      <div class="impopts"><label id="impSheetWrap" hidden>Sheet <select class="fi" id="impSheet"></select></label><label class="chk" id="impHeadRow"><input type="checkbox" id="impHead"> First row is column names</label></div>
+      <h3 class="imph">Match your columns</h3>
+      <ul class="impcols" id="impCols"></ul>
+      <p class="impsum" id="impSum" aria-live="polite"></p>
+      <div class="impprev" id="impPrev"></div>
+    </div>
+    <p class="impbusy" id="impBusy" hidden><span class="spin"></span>Reading your file…</p>
+    <p class="err" id="impErr" role="alert"></p>
+  </div>
+  <div class="mf"><button type="button" class="ghost" id="impCancel">Cancel</button><button type="button" class="primary" id="impGo" disabled>Import leads</button></div>
 </dialog>
 
 <dialog id="ddlg" aria-labelledby="dTitle" style="width:min(420px,calc(100% - 24px))">
@@ -595,7 +654,7 @@ function render(){
   if(!list.length){
     $("rows").innerHTML=all.length
       ?`<tr><td colspan="8" class="empty"><div class="eic">${SEARCH_IC}</div><b>No leads match</b><span>Nothing fits that search or filter. Try another name, or switch the filter back to “All leads”.</span></td></tr>`
-      :`<tr><td colspan="8" class="empty"><div class="eic">${EMPTY_IC}</div><b>Your pipeline is empty</b><span>Add your first client with “Add Lead” at the top right. Their contact details, budget and follow-ups will all live here.</span></td></tr>`;
+      :`<tr><td colspan="8" class="empty"><div class="eic">${EMPTY_IC}</div><b>Your pipeline is empty</b><span>Add your first client with “Add Lead” at the top right, or <a href="#" data-imp>import your list from a spreadsheet or PDF</a>. Their contact details, budget and follow-ups will all live here.</span></td></tr>`;
     return;
   }
   $("rows").innerHTML=list.map(l=>{const c=comm(l);return`<tr class="row${l.id===openId?" sel":""}" data-id="${esc(l.id)}" tabindex="0" aria-label="Open details for ${esc(l.name)}">
@@ -1264,8 +1323,22 @@ async function boot(){
 }
 boot();
 
-
+/* small API for io.js (import / export) */
+window.KSAPP={
+  leads:()=>[...leads.values()],count:()=>leads.size,
+  addMany(list){
+    for(let l of list){
+      l=track(undefined,l);leads.set(l.id,l);
+      if(sb&&session){outbox=outbox.filter(o=>o.id!==l.id);outbox.push({t:"set",id:l.id,l})}
+    }
+    saveLocal();if(sb&&session){saveOutbox();flushOutbox()}
+    render();reschedule();
+  },
+  removeMany(ids){for(const id of ids)if(leads.has(id))remove(id)},
+  toast,esc,rate,comm,native,PL,DEF_RATE,STAGES
+};
 }
 </script>
+<script src="io.js"></script>
 </body>
 </html>
