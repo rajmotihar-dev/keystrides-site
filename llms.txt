@@ -1,6 +1,6 @@
 # KeyStrides
 
-> KeyStrides is a lead tracker (simple CRM) for real estate agents, based in Ontario, Canada. It tells agents who to call today, keeps every call, text and viewing on one timeline per client, and estimates the commission on each deal. It runs in any web browser at https://keystrides.ca/app/ and is coming to Android on Google Play.
+> KeyStrides is a lead tracker (simple CRM) for real estate agents, based in Toronto, Ontario, Canada. It tells agents who to call today, keeps every call, text and viewing on one timeline per client, and estimates the commission on each deal. It runs in any web browser at https://keystrides.ca/app/ and is coming to Android on Google Play.
 
 Pricing: free for 30 days with no card needed, then CA$14.99 a month or CA$149 a year.
 
