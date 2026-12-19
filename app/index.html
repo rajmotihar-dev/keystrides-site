@@ -69,6 +69,7 @@ header p{margin:6px 0 0;color:var(--hdr-mute);font-size:15px}
 .pipe{display:flex;gap:3px;height:8px;margin-top:16px}
 .pipe span{border-radius:4px;transition:width .3s}
 </style>
+<div class="trialbar" id="trialBar" hidden><span id="trialTxt"></span><button id="trialBtn">Choose a plan</button></div>
 <header>
   <div class="wrap top">
     <div class="brand">
@@ -329,6 +330,26 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
 .gbox .primary{width:100%}
 .gbox .lnk{background:none;color:var(--acc2);min-height:40px;padding:0;font-weight:600;font-size:14.5px}
 .gbox .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);margin-bottom:6px}
+.gbtn:hover{background:var(--soft)}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:10px 0 14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+#auth .up-only{display:none}#auth.signup .up-only{display:block}#auth.signup label.up-only{display:flex}#auth.signup .in-only{display:none}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute);margin:0}.agree input{width:20px;height:20px;flex:none;margin-top:1px}.agree a{color:var(--acc2)}
+.swap{text-align:center;color:var(--mute);font-size:14.5px;margin:4px 0 0}
+.paybox{width:min(460px,100%)}
+.plans{display:grid;gap:10px;margin:4px 0 16px}
+.plan{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 12px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;margin:0;font-weight:400}
+.plan input{position:absolute;opacity:0}
+.plan:has(input:checked){border-color:var(--acc2);background:var(--tint)}
+.plan:has(input:focus-visible){outline:2px solid var(--acc2);outline-offset:2px}
+.pname{font-weight:700;color:var(--ink)}.pname em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--acc2);border-radius:999px;padding:2px 8px;margin-left:6px}
+.pprice{grid-row:span 2;align-self:center;font:800 22px/1 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink)}.pprice small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.pnote{font-size:13px;color:var(--mute)}
+.perks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px;font-size:14.5px}.perks li::before{content:"✓";color:var(--acc2);font-weight:700;margin-right:8px}
+.fine{font-size:12.5px;color:var(--mute);text-align:center;margin:10px 0 0}
+.trialbar{background:#14283F;color:#e2e8f0;font-size:14px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.trialbar[hidden]{display:none}
+.trialbar button{min-height:34px;padding:0 14px;font-size:13.5px;background:#D4AF37;color:#14283F;border-radius:999px}
 .gmsg{min-height:20px;font-size:14px;text-align:center;color:var(--acc2)}
 .gmsg.bad{color:#e11d48}
 .lockbox{text-align:center}
@@ -349,15 +370,38 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
 <div class="gate" id="auth" role="dialog" aria-labelledby="aTitle">
   <div class="gbox">
     <img src="logo-c.png" alt="KeyStrides">
-    <h2 id="aTitle">Sign in</h2>
-    <p id="aSub">Your leads stay in sync across your phone, tablet and computer.</p>
+    <h2 id="aTitle">Welcome back</h2>
+    <p id="aSub">Sign in to see your leads on any device.</p>
+    <button type="button" class="gbtn" id="aGoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="aGoogleTxt">Continue with Google</span></button>
+    <div class="or"><span>or</span></div>
     <form id="aForm" novalidate>
+      <div class="up-only"><label for="aName">Full name</label><input id="aName" autocomplete="name" placeholder="Jordan Lee"></div>
       <div><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+      <div class="up-only"><label for="aPass2">Confirm password</label><input id="aPass2" type="password" autocomplete="new-password" placeholder="Type it again"></div>
+      <label class="up-only agree"><input type="checkbox" id="aAgree"> <span>I agree to the <a href="https://keystrides.ca/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://keystrides.ca/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
       <button type="submit" class="primary" id="aGo">Sign in</button>
       <div class="gmsg" id="aMsg" role="status"></div>
-      <div class="row"><button type="button" class="lnk" id="aSwitch">Create an account</button><button type="button" class="lnk" id="aForgot">Forgot password?</button></div>
+      <div class="row in-only"><button type="button" class="lnk" id="aForgot">Forgot password?</button></div>
+      <p class="swap"><span id="aSwapTxt">New to KeyStrides?</span> <button type="button" class="lnk" id="aSwitch">Create an account</button></p>
     </form>
+  </div>
+</div>
+
+<div class="gate" id="pay" role="dialog" aria-labelledby="payTitle">
+  <div class="gbox paybox">
+    <img src="logo-c.png" alt="KeyStrides">
+    <h2 id="payTitle">Your free trial has ended</h2>
+    <p id="paySub">Choose a plan to keep using KeyStrides. Your leads are saved and waiting for you.</p>
+    <div class="plans" role="radiogroup" aria-label="Plans">
+      <label class="plan"><input type="radio" name="plan" value="yearly" checked><span class="pname">Yearly <em>Save 17%</em></span><span class="pprice" id="pYear">CA$149<small>/year</small></span><span class="pnote">Just CA$12.42 a month</span></label>
+      <label class="plan"><input type="radio" name="plan" value="monthly"><span class="pname">Monthly</span><span class="pprice" id="pMonth">CA$14.99<small>/month</small></span><span class="pnote">Cancel anytime</span></label>
+    </div>
+    <ul class="perks"><li>Unlimited leads, viewings and notes</li><li>Follow-up reminders and commission estimates</li><li>Sync across phone, tablet and computer</li></ul>
+    <button class="primary" id="payGo" style="width:100%">Subscribe</button>
+    <div class="gmsg" id="payMsg" role="status"></div>
+    <div class="row"><button class="lnk" id="payRestore">Restore purchase</button><button class="lnk" id="payOut">Sign out</button></div>
+    <p class="fine" id="payFine">Prices in Canadian dollars, plus applicable tax. Renews automatically until cancelled.</p>
   </div>
 </div>
 
@@ -376,6 +420,7 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
   <div class="setlist">
     <div class="setrow nat-row"><div><b>Follow-up reminders</b><small>A phone notification on each follow-up date</small></div><input type="time" id="sTime" value="09:00" aria-label="Reminder time"></div>
     <div class="setrow nat-row"><div><b>Lock with Face ID / fingerprint</b><small>Asked when you open KeyStrides</small></div><input type="checkbox" class="sw2" id="sLock" aria-label="Lock with Face ID or fingerprint"></div>
+    <div class="setrow acct-row"><div><b>Plan</b><small id="sPlan">Checking…</small></div><button class="ghost" id="sPlanBtn">Manage</button></div>
     <div class="setrow acct-row"><div><b>Sync</b><small id="sSync">Signed in</small></div><button class="ghost" id="sOut">Sign out</button></div>
     <div class="setrow acct-row"><div><b>Delete account</b><small>Removes your account and every lead, permanently</small></div><button class="danger" id="sDel">Delete</button></div>
   </div>
@@ -384,7 +429,7 @@ textarea{min-height:170px;padding:12px 13px;resize:vertical;line-height:1.55}
 </dialog>
 
 <dialog id="ddlg" aria-labelledby="dTitle" style="width:min(420px,calc(100% - 24px))">
-  <div style="padding:28px 28px 6px"><h2 id="dTitle" style="font-size:20px">Delete your account?</h2><p style="color:var(--mute);margin:8px 0 0;font-size:14.5px">Your KeyStrides account and all of your leads, notes and viewings will be erased from our servers and this phone. This can't be undone.</p><p class="gmsg bad" id="dMsg"></p></div>
+  <div style="padding:28px 28px 6px"><h2 id="dTitle" style="font-size:20px">Delete your account?</h2><p style="color:var(--mute);margin:8px 0 0;font-size:14.5px">Your KeyStrides account and all of your leads, notes and viewings will be erased from our servers and this phone. This can't be undone. If you subscribe, cancel your plan first under Settings → Plan → Manage, so you aren't billed again.</p><p class="gmsg bad" id="dMsg"></p></div>
   <div class="mf"><button class="ghost" id="dNo">Keep account</button><button class="danger" id="dYes">Delete everything</button></div>
 </dialog>
 
@@ -498,7 +543,7 @@ function render(){
 
 /* ---------- storage: Supabase account sync when configured, on-device otherwise ---------- */
 const CFG=window.KS_CONFIG||{};
-const sb=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
+const sb=(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,flowType:"pkce",detectSessionInUrl:!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}}):null;
 let session=null;
 const LKEY="keystrides-leads-v1",QKEY="keystrides-outbox-v1";
 const cacheKey=()=>LKEY+(session?":"+session.user.id:"");
@@ -779,7 +824,7 @@ $("setBtn").onclick=()=>{
   $("sWho").textContent=session?session.user.email:(sb?"":"On-device mode: leads stay on this phone");
   document.querySelectorAll(".acct-row").forEach(r=>r.style.display=session?"":"none");
   document.querySelectorAll(".nat-row").forEach(r=>r.style.display=native?"":"none");
-  $("sTime").value=prefs.remindAt;$("sLock").checked=!!prefs.lock;
+  $("sPlan").textContent=planText();$("sTime").value=prefs.remindAt;$("sLock").checked=!!prefs.lock;
   $("sSync").textContent=outbox.length?outbox.length+" change"+(outbox.length===1?"":"s")+" waiting to sync":"All changes synced";
   $("setDlg").showModal();
 };
@@ -811,23 +856,41 @@ $("dYes").onclick=async()=>{
   toast("Your account and all its leads have been deleted",false);
 };
 
-/* sign in / create account */
+/* ---------- accounts: sign up, sign in, Google ---------- */
+const REDIRECT_NATIVE="ca.keystrides.app://auth-callback";
+const webRedirect=()=>location.origin+location.pathname;
 let amode="in";
 const amsg=(t,bad)=>{$("aMsg").textContent=t;$("aMsg").classList.toggle("bad",!!bad)};
-const setMode=m=>{amode=m;$("aTitle").textContent=m==="in"?"Sign in":"Create your account";$("aGo").textContent=m==="in"?"Sign in":"Create account";
-  $("aSwitch").textContent=m==="in"?"Create an account":"I already have an account";$("aPass").autocomplete=m==="in"?"current-password":"new-password";amsg("")};
+function setMode(m){
+  amode=m;const up=m==="up";
+  $("auth").classList.toggle("signup",up);
+  $("aTitle").textContent=up?"Start your 30-day free trial":"Welcome back";
+  $("aSub").textContent=up?"No credit card needed. Cancel anytime.":"Sign in to see your leads on any device.";
+  $("aGo").textContent=up?"Create account":"Sign in";
+  $("aGoogleTxt").textContent=up?"Sign up with Google":"Continue with Google";
+  $("aSwapTxt").textContent=up?"Already have an account?":"New to KeyStrides?";
+  $("aSwitch").textContent=up?"Sign in":"Create an account";
+  $("aPass").autocomplete=up?"new-password":"current-password";
+  amsg("");
+  if(!native){try{history.replaceState(null,"",up?"#signup":location.pathname+location.search)}catch(e){}}
+}
 $("aSwitch").onclick=()=>setMode(amode==="in"?"up":"in");
 $("aForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const email=$("aEmail").value.trim(),password=$("aPass").value;
+  const email=$("aEmail").value.trim(),password=$("aPass").value,name=$("aName").value.trim();
+  if(amode==="up"&&!name)return amsg("Please enter your name.",1);
   if(!email||!$("aEmail").checkValidity())return amsg("Enter a valid email address.",1);
   if(password.length<8)return amsg("Passwords need at least 8 characters.",1);
+  if(amode==="up"&&password!==$("aPass2").value)return amsg("The two passwords don't match.",1);
+  if(amode==="up"&&!$("aAgree").checked)return amsg("Please agree to the Terms and Privacy Policy.",1);
   $("aGo").disabled=true;amsg(amode==="in"?"Signing in…":"Creating your account…");
-  const r=amode==="in"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+  const r=amode==="in"
+    ?await sb.auth.signInWithPassword({email,password})
+    :await sb.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:native?REDIRECT_NATIVE:webRedirect()}});
   $("aGo").disabled=false;
   if(r.error)return amsg(r.error.message,1);
-  $("aPass").value="";
-  if(amode==="up"&&!r.data.session){setMode("in");amsg("Check your email to confirm your account, then sign in.")}else amsg("");
+  $("aPass").value="";$("aPass2").value="";
+  if(amode==="up"&&!r.data.session){setMode("in");$("aEmail").value=email;amsg("Check your email and tap the link to confirm your account, then sign in.")}else amsg("");
 });
 $("aForgot").onclick=async()=>{
   const email=$("aEmail").value.trim();
@@ -835,20 +898,129 @@ $("aForgot").onclick=async()=>{
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:"https://keystrides.ca/reset"});
   amsg(error?error.message:"We've emailed you a link to reset your password.",!!error);
 };
+$("aGoogle").onclick=async()=>{
+  if(!sb)return;
+  amsg("Opening Google…");
+  if(native&&PL.Browser){
+    const {data,error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:REDIRECT_NATIVE,skipBrowserRedirect:true}});
+    if(error)return amsg(error.message,1);
+    await safe(PL.Browser.open({url:data.url,presentationStyle:"popover"}));
+  }else{
+    const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:webRedirect()}});
+    if(error)amsg(error.message,1);
+  }
+};
+/* Google (and email-confirmation) links come back into the Android app here */
+if(native&&PL.App)safe(PL.App.addListener("appUrlOpen",async ({url})=>{
+  if(!url||!url.startsWith(REDIRECT_NATIVE))return;
+  if(PL.Browser)safe(PL.Browser.close());
+  const u=new URL(url.replace(REDIRECT_NATIVE,"https://x/cb")),code=u.searchParams.get("code");
+  const err=u.searchParams.get("error_description");
+  if(err){amsg(err,1);return}
+  if(code){const {error}=await sb.auth.exchangeCodeForSession(code);if(error)amsg(error.message,1)}
+}));
+
+/* ---------- trial and subscription ---------- */
+let access=null;
+const fmtDay=d=>new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+async function checkAccess(){
+  if(!sb||!session){access=null;showAccess();return}
+  const {data,error}=await sb.rpc("get_access");
+  if(error){/* offline: keep last known state */return}
+  access=Array.isArray(data)?data[0]:data;
+  try{localStorage.setItem("keystrides-access:"+session.user.id,JSON.stringify(access))}catch(e){}
+  showAccess();
+}
+function showAccess(){
+  const a=access;
+  $("pay").classList.toggle("on",!!(session&&a&&!a.has_access));
+  const bar=$("trialBar");
+  if(session&&a&&a.has_access&&!a.subscribed&&a.trial_ends_at){
+    const days=Math.max(0,Math.ceil((new Date(a.trial_ends_at)-Date.now())/864e5));
+    $("trialTxt").textContent=days<=1?"Your free trial ends today":"Free trial: "+days+" days left";
+    bar.hidden=false;
+  }else bar.hidden=true;
+}
+async function startPurchase(plan){
+  const msg=t=>{$("payMsg").textContent=t};
+  if(native){
+    if(!PL.Purchases||!CFG.revenueCatAndroidKey)return msg("Subscriptions aren't available in this build yet.");
+    try{
+      const off=await PL.Purchases.getOfferings();
+      const pk=off&&off.current&&off.current.availablePackages.find(p=>p.packageType===(plan==="yearly"?"ANNUAL":"MONTHLY"));
+      if(!pk)return msg("Plans couldn't be loaded. Check your connection and try again.");
+      msg("Opening Google Play…");
+      const r=await PL.Purchases.purchasePackage({aPackage:pk});
+      if(r&&r.customerInfo&&r.customerInfo.entitlements.active.pro){msg("You're subscribed. Thank you!");access={...(access||{}),has_access:true,subscribed:true};showAccess();setTimeout(checkAccess,4000)}
+    }catch(e){msg(e&&e.userCancelled?"":"The purchase didn't go through. You haven't been charged.")}
+  }else{
+    msg("Opening secure checkout…");
+    const {data,error}=await sb.functions.invoke("create-checkout",{body:{plan}});
+    if(error||!data||!data.url)return msg("Checkout couldn't open. Please try again in a moment.");
+    location.href=data.url;
+  }
+}
+async function manageSubscription(){
+  const a=access||{};
+  if(a.source==="google_play"||native){
+    location.href="https://play.google.com/store/account/subscriptions?package=ca.keystrides.app";return;
+  }
+  if(!a.subscribed){$("setDlg").close();$("pay").classList.add("on");$("payTitle").textContent="Choose your plan";$("paySub").textContent="Subscribe now; your plan starts when you pay.";return}
+  const {data,error}=await sb.functions.invoke("customer-portal",{body:{}});
+  if(error||!data||!data.url)return toast("Couldn't open billing right now. Please try again.",false);
+  location.href=data.url;
+}
+$("payGo").onclick=()=>startPurchase(document.querySelector('input[name=plan]:checked').value);
+$("payRestore").onclick=async()=>{
+  $("payMsg").textContent="Checking…";
+  if(native&&PL.Purchases)await safe(PL.Purchases.restorePurchases());
+  await checkAccess();
+  $("payMsg").textContent=access&&access.has_access?"Welcome back!":"No active subscription found for this account.";
+};
+$("payOut").onclick=async()=>{await sb.auth.signOut()};
+$("trialBtn").onclick=()=>{$("pay").classList.add("on");$("payTitle").textContent="Choose your plan";$("paySub").textContent="You won't be charged until your trial ends if you subscribe on the web; on Android, Google Play starts billing today.";};
+$("pay").addEventListener("click",e=>{if(e.target.id==="pay"&&access&&access.has_access)$("pay").classList.remove("on")});
+$("sPlanBtn").onclick=manageSubscription;
+function planText(){
+  const a=access;if(!a)return"Checking…";
+  if(a.subscribed)return(a.plan==="yearly"?"Yearly":"Monthly")+" plan"+(a.current_period_end?(a.status==="canceled"?", ends ":", renews ")+fmtDay(a.current_period_end):"");
+  if(a.has_access)return"Free trial until "+fmtDay(a.trial_ends_at);
+  return"Trial ended";
+}
+async function setupPurchases(){
+  if(!native||!PL.Purchases||!CFG.revenueCatAndroidKey||!session)return;
+  try{
+    await PL.Purchases.configure({apiKey:CFG.revenueCatAndroidKey,appUserID:session.user.id});
+    const off=await PL.Purchases.getOfferings();
+    for(const p of (off&&off.current&&off.current.availablePackages)||[]){
+      const price=p.product&&p.product.priceString;if(!price)continue;
+      if(p.packageType==="ANNUAL")$("pYear").innerHTML=esc(price)+"<small>/year</small>";
+      if(p.packageType==="MONTHLY")$("pMonth").innerHTML=esc(price)+"<small>/month</small>";
+    }
+  }catch(e){}
+}
+
 function applyAuth(){
-  $("auth").classList.toggle("on",!session);
-  if(session)startData();else{leads=new Map();render()}
+  $("auth").classList.toggle("on",!!sb&&!session);
+  if(session){
+    try{access=JSON.parse(localStorage.getItem("keystrides-access:"+session.user.id)||"null")}catch(e){access=null}
+    showAccess();startData();checkAccess();setupPurchases();
+  }else{leads=new Map();access=null;showAccess();render()}
 }
 async function boot(){
   if(PL.StatusBar)safe(PL.StatusBar.setStyle({style:"LIGHT"}));
   if(prefs.lock)lockNow();
   if(!sb){startData();if(PL.SplashScreen)safe(PL.SplashScreen.hide());return}
+  if(!native&&location.hash==="#signup")setMode("up");
   try{const {data}=await sb.auth.getSession();session=data.session}catch(e){session=null}
   applyAuth();
   sb.auth.onAuthStateChange((ev,s)=>{const changed=(s&&s.user&&s.user.id)!==(session&&session.user&&session.user.id);session=s;if(changed)setTimeout(applyAuth,0)});
+  if(!native&&/[?&]checkout=success/.test(location.search)){toast("Thanks for subscribing! Activating your plan…",false);setTimeout(checkAccess,3000);try{history.replaceState(null,"",location.pathname)}catch(e){}}
+  if(native&&PL.App)safe(PL.App.addListener("resume",checkAccess));
   if(PL.SplashScreen)safe(PL.SplashScreen.hide());
 }
 boot();
+
 
 }
 </script>
