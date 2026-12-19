@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How KeyStrides works · Lead tracker for real estate agents</title>
+<meta name="description" content="See KeyStrides in action: add leads, let smart lists and action plans tell you who to call, log every call and text, send templates and track your commission.">
+<link rel="icon" type="image/png" href="/logo-c.png">
+<style>
+:root{--navy:#14283F;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--soft:#f6f8fb;--em:#059669;--gold:#D4AF37}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Inter,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;color:var(--navy);letter-spacing:-.02em}
+a{color:var(--em)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+nav.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+nav.top img{height:44px;display:block}
+nav.top .links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;color:var(--ink);font-weight:500;padding:10px 12px;border-radius:10px}
+nav.top .links a.cta{background:var(--navy);color:#fff}
+nav.top .links a:hover{background:var(--soft)}nav.top .links a.cta:hover{background:#1e3a5c}
+@media(max-width:560px){nav.top .links a:not(.cta){display:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a href="/"><img src="/logo-c.png" alt="KeyStrides home"></a><div class="links"><a href="/how-it-works/">How it works</a><a href="#pricing">Pricing</a><a href="/support">Support</a><a class="cta" href="/app/">Try it free</a></div></div></nav>
+
+<style>
+.hero{padding:48px 0 24px;text-align:center}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+.hero p{max-width:640px;margin:14px auto 0;color:var(--mute);font-size:18px}
+</style>
+<header class="hero wrap">
+  <h1>See KeyStrides in action</h1>
+  <p>From a new lead to a closed deal: here's how KeyStrides tells you who to call, keeps every conversation in one place and shows what each deal is worth.</p>
+</header>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding:24px 20px 64px}
+@media(max-width:860px){.demo{grid-template-columns:1fr;gap:28px}}
+.phone{justify-self:center;width:min(330px,82vw);aspect-ratio:390/844;border-radius:46px;background:#0b1220;padding:12px;box-shadow:0 30px 80px -20px #14283f66,0 0 0 1px #1e293b inset;position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0b1220;z-index:2}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#f1f5f9}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .5s ease}
+.screen img.on{opacity:1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.step{border:1px solid transparent;border-radius:16px;cursor:pointer;transition:background .2s,border-color .2s}
+.step button{all:unset;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;padding:14px 16px;width:100%;box-sizing:border-box;cursor:pointer;border-radius:16px}
+.step button:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.step .n{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--navy)}
+.step h3{font-size:17px;align-self:center}
+.step p{margin:0;color:var(--mute);font-size:15px;display:none}
+.step.on{background:var(--soft);border-color:var(--line)}
+.step.on .n{background:var(--navy);color:#fff}
+.step.on p{display:block}
+.bar{grid-column:2;height:3px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px;display:none}
+.step.on .bar{display:block}
+.bar i{display:block;height:100%;width:0;background:var(--em)}
+.controls{display:flex;gap:10px;align-items:center;margin-top:16px}
+.controls button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.controls button:hover{background:var(--soft)}
+.controls .count{color:var(--mute);font-size:14px;margin-left:auto}
+</style>
+<section class="demo wrap" aria-label="Product demo">
+  <div class="phone" aria-hidden="true"><div class="screen" id="screen"></div></div>
+  <div>
+    <ol class="steps" id="steps"></ol>
+    <div class="controls"><button id="prev" aria-label="Previous step">‹ Back</button><button id="play" aria-label="Pause the demo">Pause</button><button id="next" aria-label="Next step">Next ›</button><span class="count" id="count" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<style>
+.band{background:var(--navy);color:#e2e8f0;padding:64px 0}
+.band h2{color:#fff;font-size:clamp(26px,3.5vw,36px)}
+.band p{color:#cbd5e1;max-width:620px}
+.band .shot{margin-top:28px;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px -30px #000;border:1px solid #ffffff1f}
+.band .shot img{display:block;width:100%;height:auto}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;padding:64px 20px}
+.feat div{border:1px solid var(--line);border-radius:16px;padding:22px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>On your phone, and in any browser</h2>
+    <p>Use KeyStrides on Android at showings, and on your computer at <a href="/app/" style="color:var(--gold)">keystrides.ca/app</a> when you're at your desk.</p>
+    <div class="shot"><img src="img/desktop.jpg" alt="KeyStrides on a computer: summary cards for total leads, active viewings, closed deals and follow-ups due above the lead list" width="1600" height="1000" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="feat wrap" aria-label="Phone features">
+  <div><h3>Follow-up reminders</h3><p>A notification on each client's follow-up date, at the time you choose. Tap it to open the client.</p></div>
+  <div><h3>Contacts and calendar</h3><p>Import a client from your phone's contacts, and add viewings to your calendar in one tap.</p></div>
+  <div><h3>Fingerprint lock</h3><p>Keep your client list private with your fingerprint or face unlock.</p></div>
+  <div><h3>Works offline</h3><p>Update a lead at a showing with no signal; it's saved on your phone straight away.</p></div>
+</section>
+
+<style>
+.price{padding:0 20px 72px}
+.pbox{border:1px solid var(--line);border-radius:22px;padding:36px 28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--soft)}
+@media(max-width:760px){.pbox{grid-template-columns:1fr}}
+.pbox h2{font-size:clamp(26px,3.5vw,36px)}
+.pbox p{color:var(--mute);margin:10px 0 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.plan b{display:block;font-size:28px;color:var(--navy);line-height:1.1}
+.plan small{color:var(--mute)}
+.plan.best{border:2px solid var(--em)}
+.plan .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--em);border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btns a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.btns .go{background:var(--navy);color:#fff}.btns .alt{border:1px solid var(--line);color:var(--ink);background:#fff}
+footer{border-top:1px solid var(--line);padding:22px 20px;text-align:center;color:var(--mute);font-size:14px}
+footer a{margin:0 8px;color:var(--mute)}
+</style>
+<section class="price wrap" id="pricing">
+  <div class="pbox">
+    <div>
+      <h2>Try every feature free for 30 days</h2>
+      <p>No credit card needed to start. After your trial, keep going for less than a coffee a week.</p>
+      <div class="btns"><a class="go" href="/app/">Try it in your browser</a><a class="alt" href="/support">Questions? Contact us</a></div>
+    </div>
+    <div class="plans">
+      <div class="plan best"><span class="tag">Save 17%</span><b>CA$149</b><small>per year</small></div>
+      <div class="plan"><span class="tag" style="visibility:hidden">.</span><b>CA$14.99</b><small>per month</small></div>
+    </div>
+  </div>
+  <p style="color:var(--mute);font-size:13px;margin-top:12px">Screens show sample clients. Prices in Canadian dollars, plus applicable tax. Android app coming soon to Google Play.</p>
+</section>
+
+<footer><a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></footer>
+
+<script>
+{
+const STEPS=[
+  ["1-dashboard","Your pipeline at a glance","Open KeyStrides and see total leads, active viewings, closed deals with commission earned, and how many follow-ups are due today."],
+  ["2-add","Add a lead in seconds","Type a name and number, or import a client straight from your phone's contacts. Note where the lead came from so you can see which sources pay off."],
+  ["3-smart","Smart lists tell you who to call","One tap shows new leads you haven't contacted, follow-ups due today, hot buyers, clients who've gone quiet and past clients due a check-in."],
+  ["4-details","Every client's details in one place","Address, listing price and your commission rate, with the estimated commission worked out as you type. Call, text or email straight from here."],
+  ["5-plan","Action plans keep you on track","Start a plan like \"New buyer lead\" and KeyStrides schedules each call, text and email. Tick a step off and the next one becomes the follow-up date."],
+  ["6-activity","One timeline for every conversation","Calls, texts, emails, stage changes and viewings are logged automatically, so you always know when you last spoke and what was said."],
+  ["7-templates","Send the right message in one tap","Ready-made texts and emails fill in your client's name and property, then open in your messages or email app. Edit them to sound like you."],
+  ["8-reports","Know what's working","See leads and estimated commission at each stage, this month's results, and which lead sources actually turn into closed deals."],
+];
+const DUR=6000,$=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("screen").innerHTML=STEPS.map((s,i)=>`<img src="img/${s[0]}.jpg" alt="" width="780" height="1688"${i?' loading="lazy"':''}>`).join("");
+$("steps").innerHTML=STEPS.map((s,i)=>`<li class="step"><button aria-label="Step ${i+1}: ${s[1]}"><span class="n">${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p><span class="bar"><i></i></span></button></li>`).join("");
+const imgs=[...$("screen").children],items=[...$("steps").children];
+let cur=0,playing=!reduce,t0=0,raf=0,elapsed=0;
+function show(i){
+  cur=(i+STEPS.length)%STEPS.length;
+  imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
+  items.forEach((it,k)=>{it.classList.toggle("on",k===cur);it.querySelector(".bar i").style.width="0"});
+  $("count").textContent=(cur+1)+" of "+STEPS.length;
+  imgs[(cur+1)%imgs.length].loading="eager";
+  elapsed=0;t0=performance.now();
+}
+function tick(now){
+  if(playing){elapsed=now-t0;const f=Math.min(1,elapsed/DUR);items[cur].querySelector(".bar i").style.width=(f*100)+"%";if(f>=1)show(cur+1)}
+  raf=requestAnimationFrame(tick);
+}
+function setPlay(p){playing=p;$("play").textContent=p?"Pause":"Play";$("play").setAttribute("aria-label",p?"Pause the demo":"Play the demo");t0=performance.now()-elapsed}
+items.forEach((it,k)=>it.querySelector("button").addEventListener("click",()=>{show(k);setPlay(false)}));
+$("prev").onclick=()=>{show(cur-1);setPlay(false)};
+$("next").onclick=()=>{show(cur+1);setPlay(false)};
+$("play").onclick=()=>setPlay(!playing);
+addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight"){show(cur+1);setPlay(false)}if(e.key==="ArrowLeft"){show(cur-1);setPlay(false)}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)t0=performance.now()-elapsed});
+show(0);setPlay(playing);raf=requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
