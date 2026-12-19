@@ -50,11 +50,13 @@ footer a{margin:4px 8px;color:var(--mute);display:inline-block;white-space:nowra
     </div>
     <div class="phone"><img src="/how-it-works/img/1-dashboard.jpg" alt="KeyStrides on a phone: total leads, active viewings, closed deals and follow-ups due" width="780" height="1688"></div>
   </section>
-  <section class="points wrap" aria-label="Highlights">
-    <div><b>Smart lists</b><span>New leads, follow-ups due, hot buyers and quiet clients, one tap away.</span></div>
-    <div><b>Action plans</b><span>Ready-made call, text and email schedules for buyers, sellers and past clients.</span></div>
-    <div><b>Reminders</b><span>A phone notification on each follow-up date, so nobody slips through.</span></div>
-    <div><b>Commission at a glance</b><span>Estimated commission per client, your pipeline, and which lead sources pay off.</span></div>
+  <section class="wrap" aria-label="Highlights">
+    <ul class="bullets">
+      <li>Smart lists</li>
+      <li>Action plans</li>
+      <li>Reminders</li>
+      <li>Commission at a glance</li>
+    </ul>
   </section>
 </main>
 <footer><a href="/how-it-works/">How it works</a><a href="/contact/">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></footer>
@@ -96,6 +98,12 @@ body{background:
 nav.top{background:rgba(20,10,51,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.1)}
 .band{background:rgba(10,6,30,.35)}
 footer{border-color:rgba(255,255,255,.1)}
+</style>
+<style id="bullets">
+.bullets{list-style:none;margin:40px 0 56px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}
+.bullets li{display:flex;align-items:center;gap:18px;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.2;color:#fff}
+.bullets li::before{content:"";flex:0 0 16px;height:16px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 0 6px rgba(110,231,183,.18),0 0 18px rgba(110,231,183,.55)}
+@media (max-width:640px){.bullets{grid-template-columns:1fr;gap:18px}}
 </style>
 </body>
 </html>
