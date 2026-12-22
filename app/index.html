@@ -68,24 +68,40 @@ header p{margin:6px 0 0;color:var(--hdr-mute);font-size:15px}
 .pipe{display:flex;gap:3px;height:8px;margin-top:16px}
 .pipe span{border-radius:4px;transition:width .3s}
 </style>
+<aside class="sb" aria-label="KeyStrides">
+  <img src="logo-dark.png" alt="KeyStrides" width="1000" height="260">
+  <nav id="snav" aria-label="Main"></nav>
+  <div class="sbf" id="sbMode"></div>
+</aside>
+<div class="shell">
 <div class="trialbar" id="trialBar" hidden><span id="trialTxt"></span><button id="trialBtn">Choose a plan</button></div>
-<header>
-  <div class="wrap top">
-    <div class="brand">
-      <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9.5 20v-6h5v6"/></svg></div>
-      <img class="blogo bl-c" src="logo-c.png" alt="KeyStrides">
-    </div>
-    <div class="hbtns"><button class="gear" id="setBtn" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="add" id="addBtn"><span aria-hidden="true">+</span>Add Lead</button></div>
+<div class="tb">
+  <div class="wrap">
+    <img class="mlogo" src="logo-c.png" alt="KeyStrides" width="924" height="240">
+    <div class="crumbs"><b>KeyStrides</b> <span>/ <span id="crumb">Dashboard</span></span><small id="today"></small></div>
+    <div class="hbtns"><button class="gear" id="setBtn" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><button class="add" id="addBtn"><span aria-hidden="true">+</span>Add Lead</button></div>
   </div>
-</header>
+</div>
+<div class="demobar" id="demoBar" hidden><span><b>Sample data.</b> These clients are made up, and nothing you change is saved.</span><button type="button" id="demoEnd">Exit sample data</button></div>
 
 <main class="wrap">
+<section class="view" id="v-dashboard" aria-labelledby="dHi">
+  <div class="intro"><div><h1 id="dHi">Good morning</h1><p id="dSum">Your priorities at a glance.</p></div></div>
   <section class="metrics" aria-label="Summary">
-    <div class="card"><div class="ic ic-a" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></div><div class="lbl">Total Leads</div><div class="num" id="mTotal">–</div><div class="sub" id="mTotalSub">&nbsp;</div><div class="pipe" id="pipe"></div></div>
-    <div class="card"><div class="ic ic-b" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="lbl">Active Viewings</div><div class="num" id="mView">–</div><div class="sub" id="mViewSub">&nbsp;</div></div>
-    <div class="card hi"><div class="ic ic-c" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></div><div class="lbl">Closed Deals</div><div class="num" id="mClosed">–</div><div class="sub" id="mClosedSub">&nbsp;</div></div>
-    <div class="card"><div class="ic ic-d" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div><div class="lbl">Follow-Ups Due</div><div class="num" id="mDue">–</div><div class="sub" id="mDueSub">&nbsp;</div></div>
+    <div class="card"><div class="ic ic-a" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></div><div class="lbl">Active leads</div><div class="num" id="mActive">–</div><div class="sub" id="mActiveSub">&nbsp;</div><div class="pipe" id="pipe"></div></div>
+    <div class="card"><div class="ic ic-d" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div><div class="lbl">Follow-ups due</div><div class="num" id="mDue">–</div><div class="sub" id="mDueSub">&nbsp;</div></div>
+    <div class="card"><div class="ic ic-b" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="lbl">Upcoming showings</div><div class="num" id="mShow">–</div><div class="sub" id="mShowSub">&nbsp;</div></div>
+    <div class="card hi"><div class="ic ic-c" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="lbl">Est. pipeline</div><div class="num" id="mPipe">–</div><div class="sub" id="mPipeSub">&nbsp;</div></div>
   </section>
+  <div class="dgrid">
+    <section class="panel" aria-labelledby="dPriT"><div class="ph"><div><h2 id="dPriT">Today's priorities</h2><small>Overdue first, then due today <b id="dDueN"></b></small></div><button class="ghost mini" type="button" data-due>View due leads</button></div><ul class="pri" id="dPri"><li class="none"><div class="spin"></div>Loading your leads…</li></ul></section>
+    <section class="panel" aria-labelledby="dPipeT"><div class="ph"><div><h2 id="dPipeT">Pipeline overview</h2><small>Leads by stage · est. gross commission</small></div><button class="ghost mini" type="button" data-view="pipeline">View board</button></div><div id="dPipe"></div><div class="dtot"><span>Est. gross commission, open deals</span><b id="dPipeTot">$0</b></div></section>
+  </div>
+  <div class="dlow">
+    <section class="panel" aria-labelledby="dShowT"><div class="ph"><div><h2 id="dShowT">Upcoming viewings</h2><small>Next 7 days</small></div><button class="ghost mini" type="button" data-view="calendar">Calendar</button></div><ul class="shows" id="dShow"></ul></section>
+    <section class="panel" aria-labelledby="dSrcT"><div class="ph"><div><h2 id="dSrcT">Lead sources</h2><small>All leads · closed deals</small></div><button class="ghost mini" type="button" data-view="reports">Full report</button></div><ul class="srcs" id="dSrc"></ul></section>
+  </div>
+</section>
 
 <style>
 .list{margin:28px 0 56px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow),var(--hl)}
@@ -162,10 +178,11 @@ tr.row:hover .acts,tr.row:focus-within .acts{opacity:1}
 }
 @media(max-width:480px){td.c-contact,td.c-prop,td.c-budget,td.c-stage,td.c-fu,td.c-comm{padding-left:0}}
 </style>
+<section class="view" id="v-leads" hidden aria-labelledby="hLeads">
+  <div class="intro"><div><h1 id="hLeads">Leads</h1><p>Search, filter and open any client to see details, activity and viewings.</p></div></div>
   <section class="list">
     <div class="bar">
-      <div><h2>Lead List</h2><p>Click any client to open their property details</p></div>
-      <div class="tools">
+            <div class="tools">
         <input id="q" type="search" placeholder="Search name, email, property" aria-label="Search leads">
         <select id="f" aria-label="Filter by stage"><option value="">All stages</option></select>
       </div>
@@ -179,14 +196,31 @@ tr.row:hover .acts,tr.row:focus-within .acts{opacity:1}
     </div>
   </section>
 
-  <section class="reports" aria-labelledby="rTitle">
-    <h2 id="rTitle">Reports</h2>
+</section>
+<section class="view" id="v-reports" hidden aria-labelledby="rTitle">
+  <div class="intro"><div><h1 id="rTitle">Reports</h1><p>Where your leads come from and what your pipeline is worth. Commission figures are gross estimates before splits, fees and tax.</p></div><label class="rng">Period <select class="fi" id="rRange"><option value="month">This month</option><option value="30">Last 30 days</option><option value="year">This year</option><option value="all">All time</option></select></label></div>
+  <section class="reports">
     <div class="rgrid">
-      <div class="card"><div class="lbl">This month</div><div class="month" id="rMonth"></div></div>
+      <div class="card"><div class="lbl" id="rMonthLbl">This month</div><div class="month" id="rMonth"></div></div>
       <div class="card"><div class="lbl">Pipeline by stage · leads and est. commission</div><div id="rPipe"></div></div>
-      <div class="card wide"><div class="lbl">Lead sources: which ones turn into deals</div><div class="scroll"><table class="src"><thead><tr><th>Source</th><th>Leads</th><th>Closed</th><th>Conversion</th><th>Commission</th></tr></thead><tbody id="rSrc"></tbody></table></div></div>
+      <div class="card wide"><div class="lbl">Lead sources: which ones turn into deals (all time)</div><div class="scroll"><table class="src"><thead><tr><th>Source</th><th>Leads</th><th>Closed</th><th>Conversion</th><th>Est. commission (closed)</th></tr></thead><tbody id="rSrc"></tbody></table></div></div>
     </div>
   </section>
+</section>
+<section class="view" id="v-pipeline" hidden aria-labelledby="hPipe">
+  <div class="intro"><div><h1 id="hPipe">Pipeline</h1><p>Drag a card to another stage, or change it with the stage menu on the card.</p></div><button class="ghost mini" type="button" data-view="leads">Table view</button></div>
+  <div class="board" id="board"></div>
+</section>
+<section class="view" id="v-calendar" hidden aria-labelledby="hCal">
+  <div class="intro"><div><h1 id="hCal">Calendar</h1><p>Viewings and follow-ups for the week.</p></div><div class="wknav"><button class="ghost mini" type="button" id="wkPrev" aria-label="Previous week">‹</button><button class="ghost mini" type="button" id="wkNow">This week</button><button class="ghost mini" type="button" id="wkNext" aria-label="Next week">›</button></div></div>
+  <h2 class="wklbl" id="wkLbl"></h2>
+  <div class="week" id="week"></div>
+  <p class="wkkey"><span class="ev ev-v">Viewing</span> <span class="ev ev-f">Follow-up</span> <span class="ev ev-f late">Overdue follow-up</span></p>
+</section>
+<section class="view" id="v-settings" hidden aria-labelledby="hSet">
+  <div class="intro"><div><h1 id="hSet">Settings</h1><p id="sWho2"></p></div></div>
+  <div class="sgrid" id="sGrid"></div>
+</section>
 </main>
 
 <style>
@@ -220,6 +254,8 @@ input::placeholder,textarea::placeholder{color:light-dark(#94a3b8,#64748b)}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:-40px 0 36px}
 </style>
 <p class="note wrap" id="note"></p>
+</div>
+<nav class="bn" id="bnav" aria-label="Main"></nav>
 
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <form id="form" novalidate>
@@ -485,8 +521,8 @@ table.src{margin-top:8px}
     <h2 id="payTitle">Your free trial has ended</h2>
     <p id="paySub">Choose a plan to keep using KeyStrides. Your leads are saved and waiting for you.</p>
     <div class="plans" role="radiogroup" aria-label="Plans">
-      <label class="plan"><input type="radio" name="plan" value="yearly" checked><span class="pname">Yearly <em>Save 17%</em></span><span class="pprice" id="pYear">CA$149<small>/year</small></span><span class="pnote">Just CA$12.42 a month</span></label>
-      <label class="plan"><input type="radio" name="plan" value="monthly"><span class="pname">Monthly</span><span class="pprice" id="pMonth">CA$14.99<small>/month</small></span><span class="pnote">Cancel anytime</span></label>
+      <label class="plan"><input type="radio" name="plan" value="yearly" checked><span class="pname">Yearly <em>Save 17%</em></span><span class="pprice" id="pYear">CA$99<small>/year</small></span><span class="pnote">Just CA$8.25 a month</span></label>
+      <label class="plan"><input type="radio" name="plan" value="monthly"><span class="pname">Monthly</span><span class="pprice" id="pMonth">CA$9.99<small>/month</small></span><span class="pnote">Cancel anytime</span></label>
     </div>
     <ul class="perks"><li>Unlimited leads, viewings and notes</li><li>Follow-up reminders and commission estimates</li><li>Sync across phone, tablet and computer</li></ul>
     <button class="primary" id="payGo" style="width:100%">Subscribe</button>
@@ -562,8 +598,174 @@ table.src{margin-top:8px}
   <ul class="telist" id="teList"></ul>
   <div class="mf"><button class="lnk" id="teReset" style="margin-right:auto">Restore defaults</button><button class="ghost" id="teAdd">Add template</button><button class="primary" id="teSave">Save</button></div>
 </dialog>
+<dialog id="fuDlg" aria-labelledby="fuTitle" style="width:min(480px,calc(100% - 24px))">
+  <form id="fuForm" novalidate>
+    <div class="mh"><div><h2 id="fuTitle">Follow-up done</h2><p>With <b id="fuName"></b>. When should you follow up next?</p></div><button type="button" class="icon" id="fuX" aria-label="Close">✕</button></div>
+    <div class="fub">
+      <label for="fuNote">What happened? (optional)</label>
+      <input id="fuNote" placeholder="e.g. Left a voicemail, wants Oakville listings" autocomplete="off" maxlength="500">
+      <div class="fuq" id="fuQ" role="group" aria-label="Next follow-up"><button type="button" data-days="1">Tomorrow</button><button type="button" data-days="3">In 3 days</button><button type="button" data-days="7">Next week</button><button type="button" data-days="14">In 2 weeks</button><button type="button" data-days="">No follow-up</button></div>
+      <label for="fuDate">Next follow-up date</label>
+      <input id="fuDate" type="date">
+      <div class="err" id="fuErr" role="alert"></div>
+    </div>
+    <div class="mf"><button type="button" class="ghost" id="fuCancel">Cancel</button><button type="submit" class="primary">Save</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status"><span id="tMsg"></span><button id="tUndo">Undo</button></div>
 
+<style id="ks-redesign">
+/* KeyStrides redesign: brand colours from keystrides.ca, app shell, dashboard, board, calendar, settings */
+:root[data-brand=c]{--navy:#102235;--navy2:#18344a;--em:#008F70;--gold:#DDBA48;--bg:#F4F7FA;--soft:#F8FAFC;--hover:#F1F5F9;--mute:#64748B;--line:#E3E9EF;--acc:#102235;--acc2:#007A60;--deep:#102235;--pop:#DDBA48;--btn:#102235;--btn-ink:#fff;--hdr-ink:#102235;--tint:#E8F5F0;--ring:#008F702e;--glow1:#DDBA481f;--glow2:#008F700f}
+.primary{background:var(--navy);color:#fff}.primary:hover{background:var(--navy2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mini{min-height:38px;padding:0 13px;font-size:13.5px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);white-space:nowrap}
+a.mini.ghost:hover{background:var(--soft)}
+.mini.primary{color:#fff}
+.lnk{background:none;border:0;color:var(--acc2);padding:0;min-height:0;font-weight:600}
+
+/* shell */
+.sb{display:none}
+.shell{min-width:0}
+@media(min-width:1000px){
+  .sb{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:236px;background:var(--navy);color:#fff;padding:24px 14px 18px;z-index:6}
+  .shell{margin-left:236px}
+}
+.sb img{height:auto;width:180px;margin:0 8px 30px}
+.sb nav{display:grid;gap:4px}
+.sb nav button{background:none;color:#C8D6E1;display:flex;gap:12px;align-items:center;text-align:left;padding:0 12px;min-height:46px;font-weight:600;font-size:15px;border-radius:10px}
+.sb nav button:hover{background:#1d394f;color:#fff}
+.sb nav button[aria-current=page]{background:#28465b;color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.sb .sbf{margin-top:auto;font-size:12.5px;line-height:1.45;color:#9fb3c4;border-top:1px solid #ffffff1f;padding:14px 10px 0}
+.sb .sbf:empty{display:none}
+.trialbar{background:var(--navy)}
+.tb{position:sticky;top:0;z-index:5;background:#fffffff2;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.tb .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.tb .mlogo{height:34px;width:auto;display:block}
+.tb .crumbs{display:none;font-size:15px}
+.tb .crumbs b{font-weight:800;color:var(--navy)}.tb .crumbs span{color:var(--mute)}
+.tb .crumbs small{display:block;color:var(--mute);font-size:12.5px}
+.tb .gear{display:none}
+.tb .add{min-height:44px}
+@media(min-width:1000px){.tb .mlogo{display:none}.tb .crumbs{display:block}}
+.demobar{background:#FBF4DC;color:#5c4708;border-bottom:1px solid #F1DD95;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;padding:8px 16px;font-size:14px}
+.demobar button{min-height:36px;background:var(--navy);color:#fff;font-size:13.5px}
+.demobar[hidden]{display:none}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -16px #10223533}
+.bn button{background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:0;font-size:11px;font-weight:600;color:var(--mute);border-radius:10px}
+.bn button[aria-current=page]{color:var(--navy)}
+.bn button[aria-current=page] svg{color:var(--em)}
+@media(min-width:1000px){.bn{display:none}}
+@media(max-width:999px){body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}.toast{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media(max-width:380px){.bn button{font-size:10px}.tb .add{padding:0 14px}}
+.note{margin:0 0 28px}
+.note:empty{display:none}
+
+/* views */
+.view{padding:26px 0 40px}
+.view[hidden]{display:none}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.intro h1{font-size:clamp(25px,3vw,31px);font-weight:800;color:var(--navy)}
+.intro p{color:var(--mute);margin:5px 0 0;font-size:15px;max-width:640px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.ph h2{font-size:17.5px;color:var(--navy)}
+.ph small{color:var(--mute);font-size:13px;display:block;margin-top:3px}
+.ph small b{color:var(--ink);font-weight:600}
+.none,.welcome{list-style:none;color:var(--mute);font-size:14.5px;padding:18px 4px;text-align:center}
+.none b,.welcome b{display:block;color:var(--ink);font:700 17px/1.3 "Plus Jakarta Sans",Inter,sans-serif;margin-bottom:4px}
+.welcome{padding:26px 8px}.welcome span{display:block;max-width:440px;margin:0 auto}
+.wb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+
+/* dashboard */
+.metrics{margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metrics .card{padding:20px 22px}
+.metrics .card .num{font-size:clamp(28px,3.2vw,38px);margin:10px 0 4px;white-space:nowrap}
+.metrics .card .num.bad{color:#B42335}
+.card.hi .num{color:var(--acc2)}
+.ic-c{background:#E6F4F0;color:var(--em)}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.metrics{gap:10px}.metrics .card{padding:16px}.metrics .card .ic{display:none}.metrics .card .num{font-size:26px}}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.dlow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:1100px){.dgrid{grid-template-columns:1fr}}
+@media(max-width:720px){.dlow{grid-template-columns:1fr}}
+.pri,.shows,.srcs{list-style:none;margin:0;padding:0}
+.pri>li:not(.none):not(.welcome):not(.more){display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;background:#E6EEF6;color:#3B5B78;display:grid;place-items:center;font-weight:700;font-size:13px}
+.who2{background:none;border:0;padding:0;min-height:0;font-weight:700;color:var(--ink);text-align:left;font-size:15px}
+.who2:hover{text-decoration:underline}
+.pi small{display:block;color:var(--mute);font-size:13px;margin:1px 0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pri .more{text-align:center;padding:12px 0 2px;border-top:1px solid var(--line)}
+@media(max-width:640px){.pri>li:not(.none):not(.welcome):not(.more){grid-template-columns:36px minmax(0,1fr)}.av{width:36px;height:36px}.pa{grid-column:1/-1;justify-content:flex-start}.pa .mini{flex:1 1 auto}}
+.dtot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:14px;padding-top:14px;font-size:14px;color:var(--mute)}
+.dtot b{font:800 22px/1 "Plus Jakarta Sans",Inter,sans-serif;color:var(--acc2)}
+.shows li:not(.none){display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.shows small{display:block;color:var(--mute);font-size:13px}
+.db{flex:none;width:46px;text-align:center;background:#EDF4F7;border-radius:10px;padding:5px 0;line-height:1.15}
+.db small{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mute)}.db b{display:block;font-size:18px;color:var(--navy)}
+.srcs li:not(.none){display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+
+/* leads */
+.list{margin:0 0 20px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* reports */
+.reports{margin:0}
+.rng{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0}
+.rng select{width:auto;min-width:150px;height:42px}
+
+/* pipeline board */
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.lane{background:#EAF0F4;border-radius:14px;padding:12px;border-top:4px solid var(--lc);min-height:320px;scroll-snap-align:start;min-width:0;transition:background .15s}
+.lane.over{background:#DDEBE6;outline:2px dashed var(--em);outline-offset:-2px}
+.lh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--navy)}
+.lh span{background:#fff;border-radius:999px;padding:1px 9px;font-size:13px;color:var(--mute)}
+.lsum{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.deal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;box-shadow:0 1px 2px #1022350d;cursor:grab}
+.deal.drag{opacity:.5}
+.deal small{display:block;color:var(--mute);font-size:13px;margin:2px 0 8px}
+.dv{font-weight:700;font-size:14.5px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.df{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.df select{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:13px;padding:0 6px;max-width:130px}
+.lempty{color:var(--mute);font-size:13.5px;text-align:center;padding:20px 0}
+@media(max-width:640px){.board{grid-template-columns:repeat(5,minmax(78vw,1fr))}}
+
+/* calendar */
+.wknav{display:flex;gap:6px}
+.wklbl{font-size:17px;color:var(--navy);margin:0 0 12px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:190px;min-width:0}
+.day.now{border:2px solid var(--em)}
+.day h3{font-size:13.5px;color:var(--navy);margin-bottom:10px;font-family:Inter,sans-serif;font-weight:700}
+.day h3 span{background:var(--em);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;margin-left:4px}
+.ev{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:7px 8px;margin-bottom:6px;font-size:12.5px;font-weight:600;min-height:0;line-height:1.35;overflow-wrap:anywhere}
+.ev small{display:block;font-weight:500;opacity:.85}
+.ev-v{background:#E0F4EC;color:#0F5A47}
+.ev-f{background:#FFF3CF;color:#6E5209}
+.ev-f.late{background:#FCE8E8;color:#9B2C38}
+.nothing{color:var(--mute);font-size:12.5px;margin:0}
+.wkkey{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.wkkey .ev{display:inline-block;width:auto;margin:0;cursor:default}
+@media(max-width:900px){.week{grid-template-columns:1fr}.day{min-height:0}.day.empty{padding:10px 12px}.day.empty h3{margin:0;display:inline}.day.empty .nothing{display:inline;margin-left:8px}}
+
+/* settings page */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.scard h2{font-size:17px;color:var(--navy);margin-bottom:4px}
+.scard .setlist{padding:0}
+.scard .setrow{border-bottom:0;border-top:1px solid var(--line)}.scard .setrow:first-child{border-top:0}
+.scard .links{padding:8px 0 4px}
+.scard[hidden]{display:none}
+
+/* follow-up done */
+.fub{padding:14px 28px 0}
+.fuq{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fuq button{min-height:38px;border:1px solid var(--line);background:var(--soft);border-radius:999px;font-size:13.5px;color:var(--ink)}
+.fuq button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fub .err{padding:8px 0 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script>
@@ -623,7 +825,7 @@ function art(l){
 const EMPTY_IC=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9.5 20v-6h5v6"/></svg>`;
 const SEARCH_IC=`<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`;
 
-let leads=new Map(),db=null,local=false,editing=null,lastDeleted=null,tTimer=null,openId=null;
+let leads=new Map(),db=null,local=false,editing=null,lastDeleted=null,tTimer=null,openId=null,demo=false;
 const pending=new Map(),timers=new Map();
 
 $("f").innerHTML+=STAGES.map(s=>`<option>${s[0]}</option>`).join("");
@@ -633,23 +835,11 @@ $("fSource").innerHTML+=["Website","Zillow","Realtor.ca","Referral","Past client
 
 function render(){
   const all=[...leads.values()];
-  renderSmart(all);renderReports(all);
+  renderSmart(all);renderReports(all);renderDash(all);renderBoard(all);renderCal(all);
   const q=$("q").value.trim().toLowerCase(),f=$("f").value;
   const list=all.filter(l=>smartOk(l)&&(!f||(f==="_due"?["over","today"].includes(fuState(l).k):l.stage===f))&&(!q||[l.name,l.email,l.phone,l.property,l.address].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>(b.created||0)-(a.created||0));
   const count=s=>all.filter(l=>l.stage===s).length;
-  $("mTotal").textContent=all.length;
-  $("mTotalSub").textContent=count("New")+" new · "+count("Contacted")+" contacted";
-  $("mView").textContent=count("Viewing");
-  const upV=all.reduce((s,l)=>s+(l.viewings||[]).filter(v=>new Date(v)>new Date()).length,0);
-  $("mViewSub").textContent=upV+" upcoming showing"+(upV===1?"":"s")+" · "+count("Offer Made")+" offers";
-  const closed=all.filter(l=>l.stage==="Closed");
-  $("mClosed").textContent=closed.length;
-  const earned=closed.reduce((s,l)=>s+(comm(l)||0),0),pipe=all.filter(l=>l.stage!=="Closed").reduce((s,l)=>s+(comm(l)||0),0);
-  $("mClosedSub").textContent=all.length?usd.format(earned)+" earned · "+usd.format(pipe)+" in pipeline":"No leads yet";
-  const st=all.map(fuState),over=st.filter(s=>s.k==="over").length,today=st.filter(s=>s.k==="today").length,up=st.filter(s=>s.k==="up").length;
-  $("mDue").textContent=over+today;
-  $("mDueSub").textContent=over+" overdue · "+today+" today · "+up+" upcoming";
   $("pipe").innerHTML=all.length?STAGES.filter(s=>count(s[0])).map(s=>`<span title="${s[0]}: ${count(s[0])}" style="width:${count(s[0])/all.length*100}%;background:${s[2]}"></span>`).join(""):"";
   if(!list.length){
     $("rows").innerHTML=all.length
@@ -679,7 +869,7 @@ let session=null;
 const LKEY="keystrides-leads-v1",QKEY="keystrides-outbox-v1";
 const cacheKey=()=>LKEY+(session?":"+session.user.id:"");
 const outKey=()=>QKEY+(session?":"+session.user.id:"");
-function saveLocal(){try{localStorage.setItem(cacheKey(),JSON.stringify([...leads.values()]))}catch(e){}}
+function saveLocal(){if(demo)return;try{localStorage.setItem(cacheKey(),JSON.stringify([...leads.values()]))}catch(e){}}
 function loadLocal(){try{return JSON.parse(localStorage.getItem(cacheKey())||"[]")}catch(e){return[]}}
 let outbox=[];
 const loadOutbox=()=>{try{outbox=JSON.parse(localStorage.getItem(outKey())||"[]")}catch(e){outbox=[]}};
@@ -704,7 +894,7 @@ async function flushOutbox(){
   finally{flushing=false}
 }
 async function pull(){
-  if(!sb||!session)return;
+  if(!sb||!session||demo)return;
   const {data,error}=await sb.from("leads").select("id,data");
   if(error){setSync("Offline: showing the copy saved on this phone.");return}
   const queued=new Map(outbox.map(o=>[o.id,o]));
@@ -715,7 +905,7 @@ async function pull(){
 }
 async function write(l){
   saveLocal();reschedule();
-  if(sb&&session)queue({t:"set",id:l.id,l});
+  if(sb&&session&&!demo)queue({t:"set",id:l.id,l});
   return true;
 }
 async function put(l){l=track(leads.get(l.id),l);leads.set(l.id,l);render();refreshPanel();await write(l)}
@@ -731,9 +921,10 @@ async function remove(id){
   clearTimeout(timers.get(id));timers.delete(id);pending.delete(id);
   leads.delete(id);if(openId===id)$("side").close();render();
   saveLocal();reschedule();
-  if(sb&&session)queue({t:"del",id});
+  if(sb&&session&&!demo)queue({t:"del",id});
 }
 function startData(){
+  endDemoUI();
   loadOutbox();
   leads=new Map(loadLocal().map(l=>[l.id,l]));
   render();reschedule();
@@ -885,7 +1076,7 @@ const safe=p=>{try{return Promise.resolve(p).catch(()=>{})}catch(e){return Promi
 let rsT=null,askedLN=false;
 function reschedule(){clearTimeout(rsT);rsT=setTimeout(doSchedule,1200)}
 async function doSchedule(){
-  const LN=PL.LocalNotifications;if(!native||!LN)return;
+  const LN=PL.LocalNotifications;if(!native||!LN||demo)return;
   try{
     let perm=await LN.checkPermissions();
     if(perm.display!=="granted"){
@@ -946,21 +1137,24 @@ if(native&&PL.App){
   safe(PL.App.addListener("resume",()=>{if(pausedAt&&Date.now()-pausedAt>60000)lockNow();render();if(sb&&session)flushOutbox().then(pull)}));
   safe(PL.App.addListener("backButton",()=>{
     const open=[...document.querySelectorAll("dialog[open]")].pop();
-    if(open)open.close();else safe(PL.App.minimizeApp());
+    if(open)open.close();else if(view!=="dashboard")go("dashboard");else safe(PL.App.minimizeApp());
   }));
 }
 if(PL.Network)safe(PL.Network.addListener("networkStatusChange",s=>{if(s.connected&&sb&&session)flushOutbox().then(pull)}));
 addEventListener("online",()=>{if(sb&&session)flushOutbox().then(pull)});
 
 /* settings */
-$("setBtn").onclick=()=>{
-  $("sWho").textContent=session?session.user.email:(sb?"":"On-device mode: leads stay on this phone");
+function refreshSettings(){
+  const who=session?session.user.email:(sb?"":"On-device mode: your leads are saved on this device only");
+  $("sWho").textContent=who;$("sWho2").textContent=who;
   document.querySelectorAll(".acct-row").forEach(r=>r.style.display=session?"":"none");
   document.querySelectorAll(".nat-row").forEach(r=>r.style.display=native?"":"none");
+  const mr=$("sModeRow");if(mr)mr.style.display=session?"none":"";
   $("sPlan").textContent=planText();$("sTime").value=prefs.remindAt;$("sLock").checked=!!prefs.lock;
   $("sSync").textContent=outbox.length?outbox.length+" change"+(outbox.length===1?"":"s")+" waiting to sync":"All changes synced";
-  $("setDlg").showModal();
-};
+  document.querySelectorAll(".scard").forEach(c=>{c.hidden=!!c.querySelector(".setrow")&&![...c.querySelectorAll(".setrow")].some(r=>r.style.display!=="none")});
+}
+$("setBtn").onclick=()=>go("settings");
 $("sX").onclick=()=>$("setDlg").close();$("sDone").onclick=()=>$("setDlg").close();
 $("sTime").onchange=e=>{prefs.remindAt=e.target.value||"09:00";savePrefs();reschedule()};
 $("sLock").onchange=async e=>{
@@ -991,9 +1185,9 @@ $("dYes").onclick=async()=>{
 
 /* ---------- timeline, smart lists, action plans, templates, reports ---------- */
 const SOURCES=["Website","Zillow","Realtor.ca","Referral","Past client","Open house","Sign call","Social media","Other"];
-const ACT_ICON={created:"＋",stage:"→",call:"☎",text:"✉",email:"@",note:"✎",viewing:"⌂",plan:"✓",meeting:"◷"};
-const ACT_LABEL={call:"Called",text:"Texted",email:"Emailed",note:"Note",meeting:"Met"};
-const TOUCH=new Set(["call","text","email","note","meeting","plan"]);
+const ACT_ICON={followup:"✓",created:"＋",stage:"→",call:"☎",text:"✉",email:"@",note:"✎",viewing:"⌂",plan:"✓",meeting:"◷"};
+const ACT_LABEL={followup:"Follow-up done",call:"Called",text:"Texted",email:"Emailed",note:"Note",meeting:"Met"};
+const TOUCH=new Set(["call","text","email","note","meeting","plan","followup"]);
 const lastTouch=l=>{let t=0;for(const a of l.activities||[])if(TOUCH.has(a.type)&&a.t>t)t=a.t;return t};
 const addAct=(l,type,text)=>({...l,activities:[...(l.activities||[]),{t:Date.now(),type,text}].slice(-300)});
 
@@ -1134,10 +1328,12 @@ function renderReports(all){
   const src={};for(const l of all){const k=l.source||"Not set";(src[k]=src[k]||{n:0,won:0,c:0}).n++;if(l.stage==="Closed"){src[k].won++;src[k].c+=comm(l)||0}}
   const rows=Object.entries(src).sort((a,b)=>b[1].n-a[1].n);
   $("rSrc").innerHTML=rows.length?rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${v.won}</td><td>${Math.round(v.won/v.n*100)}%</td><td>${esc(usd.format(v.c))}</td></tr>`).join(""):`<tr><td colspan="5" style="color:var(--mute)">Add a lead source to your leads to see which ones pay off.</td></tr>`;
-  const m0=new Date();m0.setDate(1);m0.setHours(0,0,0,0);
-  const newM=all.filter(l=>(l.created||0)>=m0).length,closedM=all.filter(l=>(l.closedAt||0)>=m0),earnM=closedM.reduce((t,l)=>t+(comm(l)||0),0);
+  const rg=$("rRange").value,m0=new Date();m0.setHours(0,0,0,0);
+  if(rg==="month")m0.setDate(1);else if(rg==="30")m0.setDate(m0.getDate()-30);else if(rg==="year")m0.setMonth(0,1);else m0.setTime(0);
+  $("rMonthLbl").textContent=$("rRange").selectedOptions[0].text;
+  const newM=all.filter(l=>(l.created||0)>=m0).length,closedM=all.filter(l=>l.stage==="Closed"&&(rg==="all"||(l.closedAt||0)>=m0)),earnM=closedM.reduce((t,l)=>t+(comm(l)||0),0);
   const touches=all.reduce((t,l)=>t+(l.activities||[]).filter(a=>TOUCH.has(a.type)&&a.t>=m0).length,0);
-  $("rMonth").innerHTML=[["New leads",newM],["Contacts made",touches],["Deals closed",closedM.length],["Commission earned",usd.format(earnM)]].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+  $("rMonth").innerHTML=[["New leads",newM],["Contacts made",touches],["Deals closed",closedM.length],["Est. commission, closed",usd.format(earnM)]].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
 }
 
 /* settings: agent name + templates editor */
@@ -1321,12 +1517,215 @@ async function boot(){
   if(native&&PL.App)safe(PL.App.addListener("resume",checkAccess));
   if(PL.SplashScreen)safe(PL.SplashScreen.hide());
 }
+/* ---------- redesign: navigation, dashboard, pipeline board, calendar, settings page, sample data ---------- */
+const VIEWS=[
+  ["dashboard","Dashboard",'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'],
+  ["leads","Leads",'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/>'],
+  ["pipeline","Pipeline",'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>'],
+  ["calendar","Calendar",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'],
+  ["reports","Reports",'<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>'],
+  ["settings","Settings",'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>']];
+{const h=VIEWS.map(([id,name,ic])=>`<button type="button" data-view="${id}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${name}</span></button>`).join("");$("snav").innerHTML=h;$("bnav").innerHTML=h}
+let view="dashboard";
+const hashView=()=>{const h=location.hash.slice(1);return VIEWS.some(x=>x[0]===h)?h:null};
+function go(v,push=true){
+  if(!VIEWS.some(x=>x[0]===v))v="dashboard";
+  view=v;
+  for(const[id]of VIEWS)$("v-"+id).hidden=id!==v;
+  document.querySelectorAll("[data-view]").forEach(b=>{if(b.closest("#snav,#bnav")){b.dataset.view===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")}});
+  $("crumb").textContent=VIEWS.find(x=>x[0]===v)[1];
+  document.title=(v==="dashboard"?"":VIEWS.find(x=>x[0]===v)[1]+" · ")+"KeyStrides";
+  if(v==="settings")refreshSettings();
+  if(push&&!native&&location.hash!=="#"+v){try{history.pushState(null,"","#"+v)}catch(e){}}
+  window.scrollTo(0,0);
+}
+addEventListener("popstate",()=>{const v=hashView();if(v&&v!==view)go(v,false)});
+document.addEventListener("click",e=>{
+  const v=e.target.closest("[data-view]");if(v){e.preventDefault();go(v.dataset.view);return}
+  const o=e.target.closest("[data-open]");if(o){e.preventDefault();openPanel(o.dataset.open);return}
+  if(e.target.closest("[data-due]")){e.preventDefault();smart="due";$("f").value="";$("q").value="";go("leads");render();return}
+  if(e.target.closest("[data-add]")){e.preventDefault();openForm();return}
+  if(e.target.closest("[data-demo]")){e.preventDefault();startDemo();return}
+  const sn=e.target.closest("[data-snooze]");if(sn){snooze(sn.dataset.snooze);return}
+  const dn=e.target.closest("[data-done]");if(dn){completeFu(dn.dataset.done);return}
+  const q=e.target.closest("a[data-qlog]");
+  if(q){const id=q.dataset.id,type=q.dataset.qlog;setTimeout(()=>{const l=leads.get(id);if(l)put({...addAct(l,type,ACT_LABEL[type]),updated:Date.now()})},300)}
+});
+$("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+
+const initials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
+const fmtTime=v=>new Date(v).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+const dayHead=k=>parseYmd(k).toLocaleDateString(undefined,{weekday:"short",day:"numeric"});
+const monDay=k=>parseYmd(k).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+function contactLinks(l){
+  const ph=(l.phone||"").replace(/[^0-9+]/g,""),id=esc(l.id),nm=esc(l.name);
+  return(ph?`<a class="mini ghost" href="tel:${esc(ph)}" data-qlog="call" data-id="${id}" aria-label="Call ${nm}">Call</a><a class="mini ghost" href="sms:${esc(ph)}" data-qlog="text" data-id="${id}" aria-label="Text ${nm}">Text</a>`:"")
+    +(l.email?`<a class="mini ghost" href="mailto:${esc(l.email)}" data-qlog="email" data-id="${id}" aria-label="Email ${nm}">Email</a>`:"");
+}
+
+/* dashboard: every number comes from the saved leads */
+function renderDash(all){
+  const open=all.filter(l=>l.stage!=="Closed"),closed=all.filter(l=>l.stage==="Closed");
+  const st=all.map(fuState),over=st.filter(s=>s.k==="over").length,today=st.filter(s=>s.k==="today").length;
+  const now=new Date(),end=parseYmd(addDays(ymd(now),7));
+  const shows=[];for(const l of all)for(const v of l.viewings||[]){const d=new Date(v);if(d>=now&&d<end)shows.push({l,v,d})}
+  shows.sort((a,b)=>a.d-b.d);
+  const pipe=open.reduce((t,l)=>t+(comm(l)||0),0),cEst=closed.reduce((t,l)=>t+(comm(l)||0),0);
+  $("mActive").textContent=open.length;
+  $("mActiveSub").textContent=all.length?all.length+" total · "+all.filter(l=>l.stage==="New").length+" new":"No leads yet";
+  $("mDue").textContent=over+today;$("mDue").classList.toggle("bad",over>0);
+  $("mDueSub").textContent=over+" overdue · "+today+" due today";
+  $("mShow").textContent=shows.length;
+  {const o=all.filter(l=>l.stage==="Offer Made").length;$("mShowSub").textContent="Next 7 days · "+o+" offer"+(o===1?"":"s")+" out"}
+  $("mPipe").textContent=usd.format(pipe);
+  $("mPipeSub").textContent=closed.length+" closed · "+usd.format(cEst)+" est. on closed deals";
+  const hr=now.getHours(),first=(prefs.agentName||"").split(" ")[0];
+  $("dHi").textContent=(hr<12?"Good morning":hr<17?"Good afternoon":"Good evening")+(first?", "+first:"");
+  $("dSum").textContent=!all.length?"Let's get your first clients in.":over+today?"You have "+(over+today)+" follow-up"+(over+today===1?"":"s")+" to do"+(over?", "+over+" overdue":"")+".":"You're caught up on follow-ups.";
+  const due=all.filter(l=>["over","today"].includes(fuState(l).k)).sort((a,b)=>a.followUp.localeCompare(b.followUp)||String(a.name).localeCompare(String(b.name)));
+  $("dDueN").textContent=due.length?"· "+due.length+" to do":"";
+  if(!all.length&&!demo){
+    $("dPri").innerHTML=`<li class="welcome"><b>Welcome to KeyStrides</b><span>Add your clients and KeyStrides shows who to call each day, tracks every viewing and estimates your commission.</span><div class="wb"><button class="primary mini" type="button" data-add>Add your first lead</button><a class="ghost mini" href="#" data-imp>Import from a file</a><button class="ghost mini" type="button" data-demo>Explore with sample data</button></div></li>`;
+  }else{
+    let nxt="";const fut=all.filter(l=>fuState(l).k==="up").sort((a,b)=>a.followUp.localeCompare(b.followUp))[0];
+    if(fut)nxt=" Next up: "+fut.name+", "+monDay(fut.followUp)+".";
+    $("dPri").innerHTML=due.length?due.slice(0,12).map(priRow).join("")+(due.length>12?`<li class="more"><button class="lnk" type="button" data-due>See all ${due.length} follow-ups</button></li>`:"")
+      :`<li class="none"><b>You're all caught up</b><span>No follow-ups are due today.${esc(nxt)}</span></li>`;
+  }
+  const by=STAGES.map(s=>{const ls=all.filter(l=>l.stage===s[0]);return{name:s[0],color:s[2],n:ls.length,c:ls.reduce((t,l)=>t+(comm(l)||0),0)}}),maxN=Math.max(1,...by.map(b=>b.n));
+  $("dPipe").innerHTML=by.map(b=>`<div class="rrow"><span class="rl">${esc(b.name)}</span><span class="rbar"><i style="width:${b.n/maxN*100}%;background:${b.color}"></i></span><span class="rv">${b.n}${b.c?" · "+esc(usd.format(b.c)):""}</span></div>`).join("");
+  $("dPipeTot").textContent=usd.format(pipe);
+  $("dShow").innerHTML=shows.length?shows.slice(0,6).map(({l,v})=>`<li><span class="db"><small>${esc(parseYmd(v.slice(0,10)).toLocaleDateString(undefined,{month:"short"}))}</small><b>${+v.slice(8,10)}</b></span><div><button class="who2" type="button" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${esc(fmtTime(v))}${l.address||l.property?" · "+esc(l.address||l.property):""}</small></div></li>`).join("")
+    :`<li class="none">No viewings in the next 7 days. Add one from a client's details.</li>`;
+  const src={};for(const l of all){const k=l.source||"Not set";(src[k]=src[k]||{n:0,won:0}).n++;if(l.stage==="Closed")src[k].won++}
+  const rows=Object.entries(src).sort((a,b)=>b[1].n-a[1].n).slice(0,6);
+  $("dSrc").innerHTML=rows.length?rows.map(([k,v])=>`<li><span>${esc(k)}</span><span class="rv">${v.n} lead${v.n===1?"":"s"} · ${v.won} closed</span></li>`).join(""):`<li class="none">Lead sources appear here once you add leads.</li>`;
+}
+function priRow(l){
+  const info=planInfo(l),task=info&&info.next?info.next.text:"Follow up";
+  return`<li><span class="av" aria-hidden="true">${esc(initials(l.name))}</span><div class="pi"><button class="who2" type="button" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${esc(task)}${l.property?" · "+esc(l.property):""}</small><div>${fuTag(l)}</div></div><div class="pa">${contactLinks(l)}<button class="mini ghost" type="button" data-snooze="${esc(l.id)}">Tomorrow</button><button class="mini primary" type="button" data-done="${esc(l.id)}" aria-label="Mark follow-up with ${esc(l.name)} done">Done</button></div></li>`;
+}
+
+/* quick actions: reschedule and complete a follow-up */
+function snooze(id){
+  const l=leads.get(id);if(!l)return;const prev=l.followUp||"";
+  put({...l,followUp:addDays(ymd(new Date()),1),updated:Date.now()});
+  toast("Follow-up with "+l.name+" moved to tomorrow",false,"Undo",()=>{const c=leads.get(id);if(c)put({...c,followUp:prev,updated:Date.now()})});
+}
+let fuId=null;
+function completeFu(id){
+  const l=leads.get(id);if(!l)return;
+  const info=planInfo(l);
+  if(info&&info.next){ /* on an action plan: tick the plan step, the plan sets the next date */
+    const s=info.next,done=new Set(l.plan.done||[]);done.add(s.i);
+    let n=planEdit(addAct(l,s.type,s.text),{...l.plan,done:[...done]});
+    const more=planInfo(n).next;if(!more)n=addAct(n,"plan","Finished action plan: "+info.p.name);
+    put({...n,updated:Date.now()});
+    toast("Done: "+s.text+(more?". Next step "+monDay(more.date):". Plan finished"),false,"Undo",()=>put({...l,updated:Date.now()}));
+    return;
+  }
+  fuId=id;$("fuName").textContent=l.name;$("fuNote").value="";$("fuErr").textContent="";
+  $("fuDate").value=addDays(ymd(new Date()),7);markFuQ();
+  $("fuDlg").showModal();$("fuNote").focus();
+}
+function markFuQ(){const v=$("fuDate").value;$("fuQ").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.days===""?!v:v===addDays(ymd(new Date()),+b.dataset.days)))}
+$("fuQ").addEventListener("click",e=>{const b=e.target.closest("button[data-days]");if(!b)return;$("fuDate").value=b.dataset.days===""?"":addDays(ymd(new Date()),+b.dataset.days);markFuQ()});
+$("fuDate").addEventListener("input",markFuQ);
+$("fuX").onclick=$("fuCancel").onclick=()=>$("fuDlg").close();
+$("fuForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const l=leads.get(fuId);if(!l){$("fuDlg").close();return}
+  const next=$("fuDate").value;
+  if(next&&dayDiff(next)<0){$("fuErr").textContent="Pick today or a later date.";return}
+  put({...addAct(l,"followup",$("fuNote").value.trim()||ACT_LABEL.followup),followUp:next,updated:Date.now()});
+  $("fuDlg").close();
+  toast(next?"Done. Next follow-up "+monDay(next):"Done. No follow-up set",false,"Undo",()=>put({...l,updated:Date.now()}));
+});
+
+/* pipeline board */
+function setStage(id,stage){
+  const l=leads.get(id);if(!l||l.stage===stage||!STAGES.some(s=>s[0]===stage))return;
+  const prev={stage:l.stage,closedAt:l.closedAt};
+  put({...l,stage,updated:Date.now()});
+  toast(l.name+" moved to "+stage,false,"Undo",()=>{const c=leads.get(id);if(c)put({...c,stage:prev.stage,closedAt:prev.closedAt,updated:Date.now()})});
+}
+function renderBoard(all){
+  $("board").innerHTML=STAGES.map(([s,,color])=>{
+    const ls=all.filter(l=>l.stage===s).sort((a,b)=>(a.followUp||"9999").localeCompare(b.followUp||"9999")),tot=ls.reduce((t,l)=>t+(comm(l)||0),0);
+    return`<section class="lane" data-stage="${esc(s)}" style="--lc:${color}" aria-label="${esc(s)}, ${ls.length} lead${ls.length===1?"":"s"}"><div class="lh"><b>${esc(s)}</b><span>${ls.length}</span></div><div class="lsum">${tot?esc(usd.format(tot))+" est.":"&nbsp;"}</div>${ls.map(l=>{const c=comm(l);
+      return`<article class="deal" draggable="true" data-id="${esc(l.id)}"><button class="who2" type="button" data-open="${esc(l.id)}">${esc(l.name)}</button><small>${esc(l.property||l.address||"No property yet")}</small><div class="dv">${c!=null?esc(usd.format(c))+" est.":esc(budget(l)==="—"?"No budget yet":budget(l))}</div><div class="df">${fuTag(l)}<select data-move="${esc(l.id)}" aria-label="Stage for ${esc(l.name)}">${STAGES.map(x=>`<option${x[0]===l.stage?" selected":""}>${x[0]}</option>`).join("")}</select></div></article>`}).join("")||`<p class="lempty">No leads here</p>`}</section>`}).join("");
+}
+$("board").addEventListener("change",e=>{const m=e.target.closest("select[data-move]");if(m)setStage(m.dataset.move,m.value)});
+let dragId=null;
+$("board").addEventListener("dragstart",e=>{const d=e.target.closest(".deal");if(!d)return;dragId=d.dataset.id;e.dataTransfer.setData("text/plain",dragId);e.dataTransfer.effectAllowed="move";d.classList.add("drag")});
+$("board").addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".lane.over,.deal.drag").forEach(x=>x.classList.remove("over","drag"))});
+$("board").addEventListener("dragover",e=>{const ln=e.target.closest(".lane");if(!ln||!dragId)return;e.preventDefault();document.querySelectorAll(".lane.over").forEach(x=>x!==ln&&x.classList.remove("over"));ln.classList.add("over")});
+$("board").addEventListener("drop",e=>{const ln=e.target.closest(".lane");if(!ln)return;e.preventDefault();ln.classList.remove("over");const id=e.dataTransfer.getData("text/plain")||dragId;dragId=null;setStage(id,ln.dataset.stage)});
+
+/* calendar: follow-ups are dates, viewings are local date and time; both are compared as text, so time zones can't shift a day */
+let wk=0;
+function renderCal(all){
+  const t=new Date();t.setHours(12,0,0,0);
+  const start=new Date(t);start.setDate(t.getDate()-((t.getDay()+6)%7)+wk*7);
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return ymd(d)}),today=ymd(new Date());
+  $("wkLbl").textContent=monDay(days[0])+" – "+monDay(days[6])+", "+parseYmd(days[6]).getFullYear();
+  $("week").innerHTML=days.map(k=>{
+    const vs=[];for(const l of all)for(const v of l.viewings||[])if(String(v).slice(0,10)===k)vs.push({l,v});
+    vs.sort((a,b)=>String(a.v).localeCompare(String(b.v)));
+    const fus=all.filter(l=>l.followUp===k);
+    const ev=vs.map(({l,v})=>`<button class="ev ev-v" type="button" data-open="${esc(l.id)}"><b>${esc(fmtTime(v))}</b> ${esc(l.name)}<small>Viewing${l.address?" · "+esc(l.address):""}</small></button>`).join("")
+      +fus.map(l=>`<button class="ev ev-f${k<today?" late":""}" type="button" data-open="${esc(l.id)}">${esc(l.name)}<small>Follow-up${l.stage==="Closed"?" · past client":""}</small></button>`).join("");
+    return`<section class="day${k===today?" now":""}${ev?"":" empty"}" aria-label="${esc(parseYmd(k).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}"><h3>${esc(dayHead(k))}${k===today?" <span>Today</span>":""}</h3>${ev||`<p class="nothing">Nothing scheduled</p>`}</section>`}).join("");
+}
+$("wkPrev").onclick=()=>{wk--;renderCal([...leads.values()])};
+$("wkNext").onclick=()=>{wk++;renderCal([...leads.values()])};
+$("wkNow").onclick=()=>{wk=0;renderCal([...leads.values()])};
+$("rRange").addEventListener("change",render);
+
+/* settings page: the same rows and buttons as before, grouped */
+{
+  const SG=[["Profile",["sAgent"]],["Messages",["sTpl"]],["Your data",["sImp","sExpCsv"]],["On this phone",["sTime","sLock"]],["Account and plan",["sPlanBtn","sOut","sDel"]]];
+  for(const[title,ids]of SG){
+    const card=document.createElement("section");card.className="scard panel";
+    const h=document.createElement("h2");h.textContent=title;card.appendChild(h);
+    const list=document.createElement("div");list.className="setlist";
+    for(const id of ids){const r=$(id)&&$(id).closest(".setrow");if(r)list.appendChild(r)}
+    if(title==="Account and plan"){const r=document.createElement("div");r.className="setrow";r.id="sModeRow";r.innerHTML="<div><b>Storage</b><small>Your leads are saved on this device only. Export a copy any time under Your data.</small></div>";list.prepend(r)}
+    card.appendChild(list);$("sGrid").appendChild(card);
+  }
+  const help=document.createElement("section");help.className="scard panel";help.innerHTML="<h2>Help</h2>";
+  const links=$("setDlg").querySelector(".links");if(links)help.appendChild(links);
+  $("sGrid").appendChild(help);
+}
+
+/* sample data: a separate, unsaved demo for new users */
+function sampleLeads(){
+  const d=n=>addDays(ymd(new Date()),n),D=864e5,now=Date.now();
+  const L=(id,name,phone,property,address,source,min,max,price,stage,fu,views,ago,notes)=>({id:"demo-"+id,name,email:name.split(" ")[0].toLowerCase()+"@example.com",phone,property,address,source,min,max,price,rate:2.5,stage,followUp:fu===null?"":d(fu),viewings:views.map(([n,h])=>d(n)+"T"+h),created:now-ago*D,updated:now,notes});
+  return[
+    L(1,"Jennifer Clarke","(416) 555-0101","Detached home","18 Willow Ave, Brampton, ON","Referral",800000,900000,850000,"Contacted",-2,[],12,"Thinking about listing in the spring."),
+    L(2,"Alex Morgan","(416) 555-0102","Townhouse","Mississauga, ON","Open house",650000,750000,720000,"Viewing",0,[[1,"14:00"]],9,"Liked the end unit. Wants a second look."),
+    L(3,"Sam Kaur","(416) 555-0103","2-bed condo","Downtown Toronto, ON","Website",500000,600000,null,"New",0,[],1,""),
+    L(4,"Priya Kapoor","(416) 555-0104","Detached home","7 Ridge Rd, Vaughan, ON","Referral",950000,1100000,1020000,"Offer Made",2,[],21,"Offer submitted. Waiting on the seller."),
+    L(5,"Robert Singh","(416) 555-0105","Condo","Brampton, ON","Social media",400000,500000,null,"New",3,[],2,""),
+    L(6,"Sarah Mitchell","(416) 555-0106","Semi-detached","Oakville, ON","Realtor.ca",850000,950000,920000,"Viewing",4,[[3,"11:30"]],15,""),
+    L(7,"David Rossi","(416) 555-0107","Townhouse","Milton, ON","Open house",600000,700000,675000,"Contacted",-1,[[5,"16:00"]],7,""),
+    L(8,"Michael Tran","(416) 555-0108","Detached home","Caledon, ON","Past client",900000,1000000,990000,"Closed",null,[],60,"Closed last month. Check in at 90 days.")
+  ].map(l=>track(undefined,l));
+}
+function startDemo(){demo=true;leads=new Map(sampleLeads().map(l=>[l.id,l]));$("demoBar").hidden=false;render();toast("Showing sample data. Nothing is saved.",false)}
+function endDemoUI(){demo=false;$("demoBar").hidden=true}
+$("demoEnd").onclick=()=>{if(side.open)side.close();endDemoUI();leads=new Map(loadLocal().map(l=>[l.id,l]));render();reschedule();if(sb&&session)flushOutbox().then(pull)};
+
+go(hashView()||"dashboard",false);
+
 boot();
 
 /* small API for io.js (import / export) */
 window.KSAPP={
   leads:()=>[...leads.values()],count:()=>leads.size,
   addMany(list){
+    if(demo){toast("Exit sample data first, then import your own leads.",false);return}
     for(let l of list){
       l=track(undefined,l);leads.set(l.id,l);
       if(sb&&session){outbox=outbox.filter(o=>o.id!==l.id);outbox.push({t:"set",id:l.id,l})}
